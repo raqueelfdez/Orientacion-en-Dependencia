@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Orientador de Dependencia - Andalucía</title>
+<title>Olivia · Tu guía para entender la dependencia en Andalucía</title>
 <meta name="author" content="Raquel Fernández"><meta name="copyright" content="© 2026 Raquel Fernández. CC BY-NC-ND 4.0">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">
 <!-- © 2026 Raquel Fernández. Proyecto personal e independiente, sin vinculación con la Junta de Andalucía. Licencia CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es -->
 <meta name="description" content="Guía orientativa, gratuita e independiente (sin vinculación con la Junta de Andalucía) para familias y profesionales de Andalucía: solicitud de dependencia, PIA, recursos, copago y novedades de la Ley 4/2026.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Tu camino en la dependencia, paso a paso · Guía orientativa">
+<meta property="og:title" content="Olivia · Tu guía para entender la dependencia en Andalucía">
 <meta property="og:description" content="Guía orientativa y no oficial: solicitud, PIA, recursos, copago y la Ley 4/2026. Con Olivia, que te orienta de forma general.">
 <meta property="og:url" content="https://raqueelfdez.github.io/Orientacion-en-Dependencia/">
 <meta property="og:image" content="https://raqueelfdez.github.io/Orientacion-en-Dependencia/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -694,6 +694,7 @@ function App() {
             <button onClick={() => setOscuro(!oscuro)} aria-pressed={oscuro} className={`px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-sm font-bold ${focus}`}>{oscuro ? "☀️ Modo claro" : "🌙 Modo oscuro"}</button>
             </div>
           </div>
+          <p className="font-bold text-lg sm:text-2xl mb-1 text-green-50">🫒 Olivia</p>
           <h1 className={"font-bold leading-tight max-w-2xl " + (tab === "nov" ? "text-3xl sm:text-5xl" : "text-xl sm:text-3xl")}>Tu camino en la dependencia, paso a paso</h1>
           <p className={"mt-4 text-green-50 text-base sm:text-lg max-w-xl " + (tab === "nov" ? "" : "hidden")}>Una guía clara para familias y profesionales de Andalucía: solicitud, PIA, recursos y copago.</p>
           <div className={"flex flex-wrap gap-3 mt-6 " + (tab === "nov" ? "" : "hidden")}>
@@ -852,7 +853,7 @@ function App() {
               <h2 className="text-xl font-bold mb-1">💬 ¿Algo falla o falta?</h2>
               <p className="text-sm text-slate-500 mb-3">Es una herramienta en pruebas y tu opinión ayuda a mejorarla. Se abre un mensaje público en GitHub (hace falta una cuenta). No escribas datos personales ni de tu caso.</p>
               <a className={"inline-block px-5 py-2 rounded-full text-white font-bold " + focus} style={{ background: G }} target="_blank" rel="noopener noreferrer"
-                href={"https://github.com/raqueelfdez/Orientacion-en-Dependencia/issues/new?title=" + encodeURIComponent("Comentario sobre el orientador") + "&body=" + encodeURIComponent("**Qué falla o qué falta:**\n\n**Dónde (pestaña):**\n\n_No incluyas datos personales._")}>Enviar comentario</a>
+                href={"https://github.com/raqueelfdez/Orientacion-en-Dependencia/issues/new?title=" + encodeURIComponent("Comentario sobre Olivia") + "&body=" + encodeURIComponent("**Qué falla o qué falta:**\n\n**Dónde (pestaña):**\n\n_No incluyas datos personales._")}>Enviar comentario</a>
               <p className="text-sm text-slate-500 mt-3">También puedes comentarlo en la publicación de LinkedIn.</p>
             </div>
             <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
