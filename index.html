@@ -59,6 +59,25 @@ main{scroll-margin-top:56px}
 .hero-c{transition:padding .2s}
 html[data-theme=dark] .border-amber-300{border-color:#7a6220!important}
 .printonly{display:none}
+/* mejoras visuales y accesibilidad */
+html[data-tam="1"]{font-size:112.5%}
+html[data-tam="2"]{font-size:125%}
+html:not([data-theme="dark"]) .text-slate-500{color:#475569}
+html:not([data-theme="dark"]) .text-slate-600{color:#334155}
+.urg{background:#9f1239;color:#fff}
+.urg a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.sit{display:flex;flex-direction:column;gap:2px;text-align:left;background:#fff;border:2px solid #cfe8d5;border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .15s,box-shadow .15s,border-color .15s}
+.sit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,122,51,.15);border-color:#007A33}
+.fab{display:none;position:fixed;right:16px;bottom:84px;z-index:30;align-items:center;gap:8px;background:#007A33;color:#fff;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fab:hover{background:#05632a}
+@media (min-width:640px){.fab{display:flex;bottom:24px;right:24px}}
+.nuevo{background:#fde68a;color:#78350f;font-weight:800;font-size:.75rem;border-radius:999px;padding:2px 10px}
+.parati{background:#f0fdf4;border-left:4px solid #007A33;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.92rem;color:#14532d}
+html[data-theme=dark] .sit{background:#1f2a2e;border-color:#2f4a3a;color:#e5ecef}
+html[data-theme=dark] .sit:hover{border-color:#7bc47f}
+html[data-theme=dark] .parati{background:#16301f;color:#cdebd3;border-left-color:#7bc47f}
+html[data-theme=dark] .nuevo{background:#a16207;color:#fff}
+@media (max-width:639px){header button,[role=group] button{min-height:44px}}
 @media print{
  .noprint{display:none!important}.printonly{display:block!important}
  html,body{background:#fff!important;color:#000!important}
@@ -130,6 +149,42 @@ const NOVEDADES = [
     detalle: "El Consejo de Gobierno del 24 de junio de 2026 aprobó destinar 776 millones al concierto social de plazas residenciales para personas mayores en dependencia, con inicio previsto el 1 de octubre de 2026. Confirme que ya está operativo en su provincia. La Junta afirma que cerró 2025 con la menor espera de los últimos 15 años; sindicatos como CCOO y partidos de la oposición critican que las listas de espera siguen siendo altas. Fuentes: Junta de Andalucía y prensa." },
 ];
 
+const FECHAS = { 14: "2026-11-11", 9: "2026-10-03" };
+const PARA_TI = {
+  14: "Según esta norma estatal, te tienen que reconocer la prestación en 3 meses como máximo desde que presentas la solicitud. Las cifras por grado son lo que aporta el Estado al sistema, no lo que cobras tú.",
+  9: "Desde el 23 de octubre de 2026 la teleasistencia es un derecho y el Estado ya no impide combinar ayudas. En Andalucía, algunas medidas aún necesitan desarrollo.",
+  5: "Con grado I se te equipara a un 33 % de discapacidad, y con grado II o III a un 65 %. No sirve para todo (por ejemplo, la pensión no contributiva): pregunta antes de dar nada por hecho.",
+  6: "Hay servicios nuevos o ampliados: teleasistencia en cualquier grado, asistencia personal, viviendas con apoyos y productos de apoyo. Pregunta en tus Servicios Sociales cuáles están ya disponibles en tu zona.",
+  1: "Tu copago se calcula con tu capacidad económica personal. La ley manda que la vivienda habitual no cuente y que nadie quede fuera del sistema por no tener recursos.",
+  3: "Aunque el Estado ya no prohíbe combinar ayudas, en Andalucía siguen valiendo sus reglas hasta que la Junta las cambie. Confirma cada combinación en tus Servicios Sociales.",
+  7: "Si cuidas a un familiar: la ley estatal quita la espera de dos años para empezar a cobrar la PECEF y reactiva las suspendidas. Confirma cómo se aplica en Andalucía.",
+  4: "Si la situación es urgente (por ejemplo, vulnerabilidad especial), la ley estatal prevé tramitarla con prioridad. Cuéntalo en tus Servicios Sociales.",
+  2: "Puedes pedir la dependencia por internet con certificado digital o Cl@ve, o ir a tus Servicios Sociales si prefieres hacerlo en persona.",
+  8: "Quien trabaje con personas con discapacidad o dependencia tendrá que acreditar que no tiene antecedentes por ciertos delitos, cuando se desarrolle la norma.",
+  10: "Las ayudas económicas de dependencia para cuidados en el entorno familiar, vinculadas al servicio, de asistencia personal y de cuidados en viviendas están exentas de IRPF desde el 23 de octubre de 2026. Para tu declaración, consulta a la Agencia Tributaria o a un asesor.",
+  11: "Esto no cambia por sí solo lo que pagas o recibes como persona usuaria.",
+  12: "Mira aquí qué vale ya y qué está pendiente antes de dar nada por hecho.",
+  13: "Si esperas plaza en residencia: hay dinero para más plazas concertadas, pero pregunta si ya funciona en tu provincia."
+};
+const TAB_DESC = { nov: "Qué ha cambiado en dependencia y qué significa para ti.", asi: "Cuéntanos tu punto de partida y te mostramos los pasos.", bot: "Pregunta con tus palabras. Olivia te orienta, no valora tu caso.", rec: "Dónde acudir, documentos, calculadora de horas de SAD y glosario." };
+const INICIOS = [["Quiero solicitarla", "Aún no he pedido la dependencia", 0, "📝"], ["Ya tengo el grado, ¿y ahora?", "Tengo el grado y espero el PIA", 2, "📄"], ["Estoy esperando respuesta", "He solicitado y espero el grado", 1, "⏳"], ["Ya recibo un recurso", "Ya recibo un servicio o prestación", 4, "🤝"]];
+function Mascota({ className }) {
+  return (
+    <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="mo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8bc34a" /><stop offset="1" stopColor="#33691e" /></linearGradient>
+        <linearGradient id="ml" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c5e1a5" /><stop offset="1" stopColor="#689f38" /></linearGradient>
+      </defs>
+      <path d="M62 22 C62 8 74 2 88 4 C89 18 78 27 62 22z" fill="url(#ml)" />
+      <path d="M60 30 C60 26 61 24 63 22" stroke="#8d6e63" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <ellipse cx="58" cy="68" rx="34" ry="42" fill="url(#mo)" transform="rotate(-8 58 68)" />
+      <ellipse cx="44" cy="50" rx="6" ry="12" fill="#fff" opacity=".4" transform="rotate(10 44 50)" />
+      <ellipse cx="46" cy="68" rx="4.5" ry="6" fill="#1b3a12" /><ellipse cx="70" cy="66" rx="4.5" ry="6" fill="#1b3a12" />
+      <circle cx="47.5" cy="65.5" r="1.5" fill="#fff" /><circle cx="71.5" cy="63.5" r="1.5" fill="#fff" />
+      <path d="M46 82 Q58 94 71 80" stroke="#1b3a12" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      <ellipse cx="36" cy="80" rx="5.5" ry="3.5" fill="#ff8a65" opacity=".45" /><ellipse cx="80" cy="77" rx="5.5" ry="3.5" fill="#ff8a65" opacity=".45" />
+    </svg>);
+}
 const FILTROS = ["Todas", "Normativa estatal", "Cuantías", "Servicios", "Tramitación ASSDA"];
 
 const GLOSARIO = [
@@ -536,7 +591,7 @@ function repetida(c, previos) {
 }
 
 
-function Chat({ irAsistente }) {
+function Chat({ irAsistente, inicio }) {
   const [msgs, setMsgs] = useState([{ role: "assistant", content: "¡Hola! Soy Olivia. Te oriento de forma general sobre la dependencia, pero no valoro tu caso ni sustituyo a los Servicios Sociales. Cuéntame tu situación con tus palabras o elige la que más se parezca a la tuya." }]);
   const [txt, setTxt] = useState("");
   const [busy, setBusy] = useState(false);
@@ -550,6 +605,7 @@ function Chat({ irAsistente }) {
     else fin.current.scrollIntoView({ block: "nearest" });
   }, [msgs.length, busy]);
 
+  React.useEffect(() => { if (inicio) { const t = setTimeout(() => enviar(inicio[0], inicio[1]), 150); return () => clearTimeout(t); } }, []);
   const alternar = (k) => setMsgs((ms) => ms.map((m, j) => (j === k ? { ...m, abierto: !m.abierto } : m)));
 
   const enviar = async (t, idx) => {
@@ -631,6 +687,14 @@ function App() {
     document.documentElement.dataset.facil = facil ? "1" : "0";
     try { localStorage.setItem("facil", facil ? "1" : "0"); } catch (e) {}
   }, [facil]);
+  const [tam, setTam] = useState(() => { try { return parseInt(localStorage.getItem("tam") || "0", 10) || 0; } catch (e) { return 0; } });
+  React.useEffect(() => {
+    document.documentElement.dataset.tam = String(tam);
+    try { localStorage.setItem("tam", String(tam)); } catch (e) {}
+  }, [tam]);
+  const [inicio, setInicio] = useState(null);
+  const lanzar = (k) => { const x = SITUACIONES[k]; setInicio([x[0], x[1]]); setTab("bot"); };
+  React.useEffect(() => { if (tab !== "bot") setInicio(null); }, [tab]);
   const [okDocs, setOkDocs] = useState({});
   const [resp, setResp] = useState({});
   const [copiado, setCopiado] = useState(false);
@@ -649,7 +713,7 @@ function App() {
   React.useEffect(() => {
     if (primera.current) { primera.current = false; return; }
     const el = mainRef.current;
-    if (el) { const y = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 640 ? 56 : 8); window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+    if (el) { const y = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 640 ? 88 : 8); window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
   }, [tab]);
   const [avisoAbierto, setAvisoAbierto] = useState(false);
   const [aviso, setAviso] = useState("");
@@ -691,25 +755,31 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
+      <div className="urg noprint sticky top-0 z-20 h-8 flex items-center justify-center px-2 text-[11px] sm:text-sm text-center whitespace-nowrap" role="note">
+        <span aria-hidden="true">🚨</span>&nbsp;<span className="hidden sm:inline">¿Urgencia o peligro? Llama al</span><span className="sm:hidden">Urgencia:</span>&nbsp;<a href="tel:112">112</a>&nbsp;·&nbsp;Violencia de género:&nbsp;<a href="tel:016">016</a>&nbsp;·&nbsp;<span className="hidden sm:inline">Conducta suicida:</span><span className="sm:hidden">Suicidio:</span>&nbsp;<a href="tel:024">024</a>
+      </div>
       <header className="hero text-white noprint">
-        <div className={"hero-c max-w-4xl mx-auto px-5 " + (tab === "nov" ? "pt-6 pb-8 sm:pt-10 sm:pb-14" : "pt-4 pb-4 sm:pt-6 sm:pb-6")}>
+        <div className={"hero-c relative max-w-4xl mx-auto px-5 " + (tab === "nov" ? "pt-6 pb-8 sm:pt-10 sm:pb-14" : "pt-4 pb-4 sm:pt-6 sm:pb-6")}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <p className="inline-block bg-white/15 rounded-full px-3 py-1 text-xs sm:text-sm">🧭 Guía orientativa <span className="hidden sm:inline">· Proyecto independiente ·</span> <span className="sm:hidden">independiente ·</span> en pruebas · Oct 2026</p>
+            <p className="inline-block bg-white/15 rounded-full px-3 py-1 text-xs sm:text-sm">🧭 Guía orientativa <span className="hidden sm:inline">· Proyecto independiente ·</span> <span className="sm:hidden">independiente ·</span> Actualizada dic 2026</p>
             <div className="flex gap-2">
-            <button onClick={() => setFacil(!facil)} aria-pressed={facil} className={`px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-sm font-bold ${focus}`}>{facil ? "✅ Lectura fácil" : "🔤 Lectura fácil"}</button>
-            <button onClick={() => setOscuro(!oscuro)} aria-pressed={oscuro} className={`px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-sm font-bold ${focus}`}>{oscuro ? "☀️ Modo claro" : "🌙 Modo oscuro"}</button>
+            <button onClick={() => setTam(Math.max(0, tam - 1))} disabled={tam === 0} aria-label="Reducir tamaño del texto" className={`px-2.5 sm:px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold disabled:opacity-40 ${focus}`}>A−</button>
+            <button onClick={() => setTam(Math.min(2, tam + 1))} disabled={tam === 2} aria-label="Aumentar tamaño del texto" className={`px-2.5 sm:px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold disabled:opacity-40 ${focus}`}>A+</button>
+            <button onClick={() => setFacil(!facil)} aria-pressed={facil} className={`px-2.5 sm:px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold ${focus}`}>{facil ? "✅ Lectura fácil" : "🔤 Lectura fácil"}</button>
+            <button onClick={() => setOscuro(!oscuro)} aria-pressed={oscuro} className={`px-2.5 sm:px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold ${focus}`}>{oscuro ? "☀️ Modo claro" : "🌙 Modo oscuro"}</button>
             </div>
           </div>
+          {tab === "nov" && <Mascota className="hidden sm:block absolute right-6 bottom-8 w-44 h-44 drop-shadow-xl" />}
           <p className="font-bold text-lg sm:text-2xl mb-1 text-green-50">🫒 Olivia</p>
-          <h1 className={"font-bold leading-tight max-w-2xl " + (tab === "nov" ? "text-3xl sm:text-5xl" : "text-xl sm:text-3xl")}>Tu camino en la dependencia, paso a paso</h1>
-          <p className={"mt-4 text-green-50 text-base sm:text-lg max-w-xl " + (tab === "nov" ? "" : "hidden")}>Una guía clara para familias y profesionales de Andalucía: solicitud, PIA, recursos y copago.</p>
-          <div className={"flex flex-wrap gap-3 mt-6 " + (tab === "nov" ? "" : "hidden")}>
+          <h1 className={"font-bold leading-tight max-w-3xl " + (tab === "nov" ? "text-3xl sm:text-5xl" : "text-xl sm:text-3xl")}>Dependencia, explicada paso a paso</h1>
+          <p className={"mt-3 sm:mt-4 text-green-50 text-base sm:text-lg max-w-xl " + (tab === "nov" ? "hidden sm:block" : "hidden")}>Qué es, cómo se pide y qué puedes esperar, con palabras sencillas. Para familias y profesionales de Andalucía.</p>
+          <div className={"hidden sm:flex flex-wrap gap-3 mt-6 " + (tab === "nov" ? "" : "!hidden")}>
             <button onClick={() => setTab("bot")} className={`flex-1 sm:flex-none px-4 sm:px-5 py-3 rounded-full bg-white font-bold shadow-lg text-sm sm:text-base ${focus}`} style={{ color: "var(--gt)" }}>🫒 Hablar con Olivia</button>
             <button onClick={() => { setTab("asi"); }} className={`flex-1 sm:flex-none px-4 sm:px-5 py-3 rounded-full border-2 border-white/70 font-bold text-sm sm:text-base hover:bg-white/10 ${focus}`}>Empezar orientación</button>
           </div>
         </div>
       </header>
-      <nav className="noprint hidden sm:block sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200" aria-label="Secciones">
+      <nav className="noprint hidden sm:block sticky top-8 z-10 bg-white/90 backdrop-blur border-b border-slate-200" aria-label="Secciones">
         <div className="max-w-4xl mx-auto px-4 py-2 flex gap-2 overflow-x-auto">
           {tabs.map(([id, n, e]) => (
             <button key={id} onClick={() => setTab(id)} aria-current={tab === id}
@@ -719,6 +789,7 @@ function App() {
       </nav>
 
       <main ref={mainRef} className="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+        <p className="noprint hidden sm:block text-base text-slate-600 mb-3">{TAB_DESC[tab]}</p>
         <div className={"noprint bg-amber-50 border-2 border-amber-300 text-amber-900 rounded-2xl p-4 text-sm mb-5" + (tab === "bot" ? " hidden sm:block" : "")} role="note">
           <p className="font-bold text-base">🧭 Orientación, no la verdad absoluta</p>
           <p className="mt-1">Proyecto independiente, sin relación con la Junta de Andalucía. No valora tu caso: confirma siempre en el BOE, el BOJA y con tus Servicios Sociales.{" "}
@@ -728,6 +799,27 @@ function App() {
 
         {tab === "nov" && (
           <section>
+            <div className="mb-8">
+              <h2 className="font-bold text-2xl mb-1">¿Cuál es tu situación?</h2>
+              <p className="text-slate-600 mb-3">Elige la que más se parezca y Olivia te cuenta qué hacer ahora.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {INICIOS.map(([t, d, k, e]) => (
+                  <button key={t} onClick={() => lanzar(k)} className={"sit " + focus}>
+                    <span className="text-2xl" aria-hidden="true">{e}</span>
+                    <span className="font-bold text-slate-800">{t}</span>
+                  </button>))}
+              </div>
+              <p className="mt-3 text-sm"><button onClick={() => setTab("bot")} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>¿Otra situación? Cuéntaselo a Olivia</button></p>
+            </div>
+            <div className="mb-8 bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
+              <h2 className="font-bold text-xl mb-3">Cómo funciona, en tres pasos</h2>
+              <ol className="grid sm:grid-cols-3 gap-4 text-slate-700">
+                <li className="flex gap-3"><span className="text-2xl" aria-hidden="true">1️⃣</span><span><b>Solicitud.</b> Se pide en la Ventanilla Electrónica o en tus Servicios Sociales.</span></li>
+                <li className="flex gap-3"><span className="text-2xl" aria-hidden="true">2️⃣</span><span><b>Grado.</b> Valoran la situación y reconocen un grado (I, II o III).</span></li>
+                <li className="flex gap-3"><span className="text-2xl" aria-hidden="true">3️⃣</span><span><b>PIA y recurso.</b> Se decide qué ayuda corresponde: servicio, prestación o ambas.</span></li>
+              </ol>
+            </div>
+            <h2 className="font-bold text-2xl mb-3">Novedades</h2>
             {facil && (
               <div className="bg-white rounded-2xl shadow-sm border-2 p-6 mb-5" style={{ borderColor: "#7bc47f" }}>
                 <h2 className="text-xl font-bold mb-3">🔤 Lo esencial, en lectura fácil</h2>
@@ -741,13 +833,16 @@ function App() {
                   style={filtro === f ? { background: G } : {}}>{f}</button>))}
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
-              {NOVEDADES.filter((n) => filtro === "Todas" || n.tipo === filtro).map((n) => {
+              {NOVEDADES.filter((n) => filtro === "Todas" || n.tipo === filtro).sort((a, b) => (FECHAS[b.id] || "").localeCompare(FECHAS[a.id] || "")).map((n) => {
                 const open = abierta === n.id; const I = n.icon;
                 return (
                   <article key={n.id} className="card bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-green-50 rounded-full px-3 py-1" style={{ color: "var(--gt)" }}><span aria-hidden="true">{{"Cuantías":"💶","Servicios":"🤝","Normativa estatal":"⚖️"}[n.tipo] || "📋"}</span>{n.tipo}</span>
-                    <h2 className="font-bold text-xl mt-3">{n.titulo}</h2>
+                    {FECHAS[n.id] && <span className="ml-2 text-xs text-slate-500">{new Date(FECHAS[n.id] + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" })}</span>}
+                    {FECHAS[n.id] && (Date.now() - new Date(FECHAS[n.id]).getTime()) / 864e5 <= 30 && <span className="nuevo ml-2">Nuevo</span>}
+                    <h3 className="font-bold text-xl mt-3">{n.titulo}</h3>
                     <p className="text-slate-600 mt-1">{n.resumen}</p>
+                    {PARA_TI[n.id] && <p className="parati"><b>Qué significa para ti:</b> {PARA_TI[n.id]}</p>}
                     {open && <p className="mt-3 text-slate-700 bg-green-50 rounded-xl p-4 text-sm">{n.detalle}</p>}
                     <button onClick={() => setAbierta(open ? null : n.id)} aria-expanded={open}
                       className={`mt-3 text-sm font-semibold underline rounded ${focus}`} style={{ color: "var(--gt)" }}>
@@ -758,7 +853,7 @@ function App() {
           </section>
         )}
 
-        {tab === "bot" && <Chat irAsistente={() => setTab("asi")} />}
+        {tab === "bot" && <Chat irAsistente={() => setTab("asi")} inicio={inicio} />}
 
         {tab === "asi" && (
           <section className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
@@ -889,6 +984,7 @@ function App() {
           </section>
         )}
       </main>
+      {tab !== "bot" && <button onClick={() => setTab("bot")} className={"fab noprint " + focus}><span aria-hidden="true">🫒</span><span>Pregúntale a Olivia</span></button>}
       <footer className="noprint max-w-4xl mx-auto px-5 pb-28 sm:pb-10 text-xs text-slate-500 text-center">
         Proyecto personal e independiente, sin vinculación, encargo ni respaldo de la Junta de Andalucía, la ASSDA ni ninguna otra administración. Herramienta informativa y orientativa, en pruebas: no es una fuente legal ni una valoración de tu caso, y no sustituye el asesoramiento de los Servicios Sociales. No se guarda ningún dato personal. Última actualización: 2 de diciembre de 2026. © 2026 Raquel Fernández. Obra protegida bajo licencia CC BY-NC-ND 4.0: puedes compartir el enlace citando la autoría, pero no usarla con fines comerciales ni modificarla o presentarla como propia.
       </footer>
