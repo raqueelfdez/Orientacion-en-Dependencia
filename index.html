@@ -821,6 +821,7 @@ function App() {
                   </button>))}
               </div>
               <p className="mt-3 text-sm"><button onClick={() => setTab("bot")} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>¿Otra situación? Cuéntaselo a Olivia</button></p>
+              <p className="mt-2 text-sm"><button onClick={() => { setTab("rec"); setTimeout(() => { const e = document.getElementById("maltrato"); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150); }} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>🛡️ ¿Sospechas maltrato a una persona mayor? Qué hacer y a quién llamar</button></p>
             </div>
             <div className="mb-8 bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
               <h2 className="font-bold text-xl mb-3">Cómo funciona, en tres pasos</h2>
@@ -935,7 +936,7 @@ function App() {
                 {PROVINCIAS.map(([n, k]) => (<a key={k} href={DELEG + k + ".html"} target="_blank" rel="noopener noreferrer" className={"px-4 py-2 rounded-full bg-white border border-green-200 hover:bg-green-50 text-sm font-semibold " + focus} style={{ color: "var(--gt)" }}>{n}</a>))}
               </div>
             </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
+            <div id="maltrato" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
               <h2 className="text-xl font-bold mb-1">🛡️ Si sospechas maltrato a una persona mayor</h2>
               <p className="text-sm text-slate-500 mb-3">Orientación general. Si hay peligro ahora mismo, llama al <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:112">112</a>.</p>
               <p className="text-sm font-semibold mb-1">Señales a las que prestar atención</p>
