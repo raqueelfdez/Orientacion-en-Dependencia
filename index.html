@@ -64,8 +64,10 @@ html[data-tam="1"]{font-size:112.5%}
 html[data-tam="2"]{font-size:125%}
 html:not([data-theme="dark"]) .text-slate-500{color:#475569}
 html:not([data-theme="dark"]) .text-slate-600{color:#334155}
-.urg{background:#9f1239;color:#fff}
-.urg a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.urg{background:#eaf5ec;color:#14532d;border-bottom:1px solid #cfe8d5}
+.urg a{color:#006b2c;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+html[data-theme=dark] .urg{background:#1b2a22;color:#cdebd3;border-bottom-color:#2f4a3a}
+html[data-theme=dark] .urg a{color:#9be3ad}
 .sit{display:flex;flex-direction:column;gap:2px;text-align:left;background:#fff;border:2px solid #cfe8d5;border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .15s,box-shadow .15s,border-color .15s}
 .sit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,122,51,.15);border-color:#007A33}
 .fab{display:none;position:fixed;right:16px;bottom:84px;z-index:30;align-items:center;gap:8px;background:#007A33;color:#fff;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -756,7 +758,7 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       <div className="urg noprint sticky top-0 z-20 h-8 flex items-center justify-center px-2 text-[11px] sm:text-sm text-center whitespace-nowrap" role="note">
-        <span aria-hidden="true">🚨</span>&nbsp;<span className="hidden sm:inline">¿Urgencia o peligro? Llama al</span><span className="sm:hidden">Urgencia:</span>&nbsp;<a href="tel:112">112</a>&nbsp;·&nbsp;Violencia de género:&nbsp;<a href="tel:016">016</a>&nbsp;·&nbsp;<span className="hidden sm:inline">Conducta suicida:</span><span className="sm:hidden">Suicidio:</span>&nbsp;<a href="tel:024">024</a>
+        <span aria-hidden="true">📞</span>&nbsp;<span className="hidden sm:inline">¿Urgencia o peligro? Llama al</span><span className="sm:hidden">Urgencia:</span>&nbsp;<a href="tel:112">112</a>&nbsp;·&nbsp;Violencia de género:&nbsp;<a href="tel:016">016</a>&nbsp;·&nbsp;<span className="hidden sm:inline">Conducta suicida:</span><span className="sm:hidden">Suicidio:</span>&nbsp;<a href="tel:024">024</a>
       </div>
       <header className="hero text-white noprint">
         <div className={"hero-c relative max-w-4xl mx-auto px-5 " + (tab === "nov" ? "pt-6 pb-8 sm:pt-10 sm:pb-14" : "pt-4 pb-4 sm:pt-6 sm:pb-6")}>
