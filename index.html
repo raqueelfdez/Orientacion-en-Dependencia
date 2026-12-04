@@ -21,6 +21,7 @@
 <script>
 if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) { window.addEventListener("load", function () { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }); }
 </script>
+<script>window.addEventListener("beforeprint",function(){document.querySelectorAll("details.rc").forEach(function(d){d.open=true})});</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
@@ -81,6 +82,17 @@ html[data-theme=dark] .urg a{color:#9be3ad}
 .fab{display:none;position:fixed;right:16px;bottom:84px;z-index:30;align-items:center;gap:8px;background:#007A33;color:#fff;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .fab:hover{background:#05632a}
 @media (min-width:640px){.fab{display:flex;bottom:24px;right:24px}}
+details.rc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px}
+details.rc>summary::-webkit-details-marker{display:none}
+details.rc>summary::after{content:"＋";color:#007A33;font-weight:800;font-size:24px;line-height:1;flex:none}
+details.rc[open]>summary::after{content:"－"}
+details.rc[open]>summary{margin-bottom:12px}
+details.rc>summary h2{margin-bottom:0!important}
+details.rc>summary:focus-visible{outline:4px solid #86efac;outline-offset:4px}
+details.rc-dest{background:#f3faf4!important;border:2px solid #86c897!important}
+html[data-theme=dark] details.rc-dest{background:#12261b!important;border-color:#2f6b45!important}
+html[data-theme=dark] details.rc>summary::after{color:#6ee7a0}
+html[data-theme=dark] .rc-chip{background:#13221a!important;border-color:#2f6b45!important;color:#6ee7a0!important}
 .nuevo{background:#f6e7b4;color:#5f4410;font-weight:800;font-size:.75rem;border-radius:999px;padding:2px 10px}
 .parati{background:#f0fdf4;border-left:4px solid #007A33;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.92rem;color:#14532d}
 html[data-theme=dark] .sit{background:#1f2a2e;border-color:#2f4a3a;color:#e5ecef}
@@ -754,6 +766,7 @@ function App() {
   const imprimirDocs = () => { setImpDocs(true); const fin = () => { setImpDocs(false); window.removeEventListener("afterprint", fin); }; window.addEventListener("afterprint", fin); setTimeout(() => { try { window.print(); } catch (e) { fin(); } }, 150); };
   const imprimir = () => { try { window.print(); } catch (e) { setAviso("No se pudo abrir la impresión. Usa Descargar o Copiar."); } };
 
+  const irA = (id) => { const e = document.getElementById(id); if (!e) return; if (e.tagName === "DETAILS") e.open = true; e.scrollIntoView({ behavior: "smooth", block: "start" }); };
   const tabs = [["nov", "Novedades", "📰"], ["asi", "Asistente de situación", "🧭"], ["bot", "Habla con Olivia", "🫒"], ["rec", "Recursos", "🧮"]];
   const fin = paso >= PASOS.length;
   const res = fin ? generar(resp) : null;
@@ -831,7 +844,7 @@ function App() {
                   </button>))}
               </div>
               <p className="mt-3 text-sm"><button onClick={() => setTab("bot")} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>¿Otra situación? Cuéntaselo a Olivia</button></p>
-              <p className="mt-2 text-sm"><button onClick={() => { setTab("rec"); setTimeout(() => { const e = document.getElementById("maltrato"); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150); }} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>🛡️ ¿Sospechas maltrato a una persona mayor? Qué hacer y a quién llamar</button></p>
+              <p className="mt-2 text-sm"><button onClick={() => { setTab("rec"); setTimeout(() => irA("maltrato"), 150); }} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>🛡️ ¿Sospechas maltrato a una persona mayor? Qué hacer y a quién llamar</button></p>
             </div>
             <div className="mb-8 bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
               <h2 className="font-bold text-xl mb-3">Cómo funciona, en tres pasos</h2>
@@ -931,23 +944,16 @@ function App() {
 
         {tab === "rec" && (
           <section className="space-y-6">
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold mb-1">📞 Dónde acudir y cómo tramitar</h2>
-              <p className="text-sm text-slate-500 mb-3">Canales oficiales de la Junta de Andalucía. Comprueba siempre los datos en su web.</p>
-              <ul className="space-y-2 text-slate-700">
-                <li><b>Información general sobre dependencia:</b> <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:900166170">900 166 170</a></li>
-                <li><b>Consultas sobre un expediente:</b> <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:012">012</a> o <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:955012012">955 012 012</a>. Para conocer el estado del expediente hay que pedir cita previa.</li>
-                <li><a className="underline font-semibold" style={{ color: "var(--gt)" }} href="https://tuturno.juntadeandalucia.es/micitaprevia/operaciones" target="_blank" rel="noopener noreferrer">Pedir cita previa</a> (elige "Atención a la Dependencia").</li>
-                <li><a className="underline font-semibold" style={{ color: "var(--gt)" }} href="https://www.juntadeandalucia.es/agenciadeserviciossocialesydependencia/ved/login" target="_blank" rel="noopener noreferrer">Ventanilla Electrónica de la Dependencia</a>: presentar la solicitud, pedir la revisión del grado y acceder a las solicitudes presentadas.</li>
-                <li><b>Servicios Sociales Comunitarios:</b> los de tu municipio o mancomunidad atienden de forma presencial. Pregunta en tu ayuntamiento.</li>
-              </ul>
-              <p className="text-sm font-semibold mt-4 mb-2">Delegaciones territoriales de la Consejería, por provincia:</p>
+            <div className="noprint">
+              <p className="text-sm text-slate-600 mb-2">Ir directo a:</p>
               <div className="flex flex-wrap gap-2">
-                {PROVINCIAS.map(([n, k]) => (<a key={k} href={DELEG + k + ".html"} target="_blank" rel="noopener noreferrer" className={"px-4 py-2 rounded-full bg-white border border-green-200 hover:bg-green-50 text-sm font-semibold " + focus} style={{ color: "var(--gt)" }}>{n}</a>))}
+                {[["maltrato", "🛡️ Maltrato"], ["rc-acudir", "📞 Teléfonos"], ["rc-soledad", "💚 Soledad"], ["rc-dinero", "💶 Dinero"], ["rc-docs", "📄 Documentos"], ["rc-simulador", "🏠 Simulador SAD"], ["rc-glosario", "📖 Glosario"]].map(([id, t]) => (
+                  <button key={id} onClick={() => irA(id)} className={"rounded-full border border-green-200 bg-white px-3 py-1.5 text-sm font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300 " + "rc-chip"} style={{ color: "var(--gt)" }}>{t}</button>
+                ))}
               </div>
             </div>
-            <div id="maltrato" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold mb-1">🛡️ Si sospechas maltrato a una persona mayor</h2>
+            <details id="maltrato" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc rc-dest" + (impDocs ? " noprint" : "")} open>
+              <summary><h2 className="text-xl font-bold mb-1">🛡️ Si sospechas maltrato a una persona mayor</h2></summary>
               <p className="text-sm text-slate-500 mb-3">Orientación general. Si hay peligro ahora mismo, llama al <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:112">112</a>.</p>
               <p className="text-sm font-semibold mb-1">Señales a las que prestar atención</p>
               <ul className="list-disc pl-5 space-y-1 text-slate-700 text-sm">
@@ -970,14 +976,29 @@ function App() {
               <p className="text-sm mt-4"><a className="underline font-bold" style={{ color: "var(--gt)" }} href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/maltrato.html" target="_blank" rel="noopener noreferrer">📖 Ver la guía completa, para familias y profesionales</a></p>
               <p className="text-sm mt-2"><a className="underline font-bold" style={{ color: "var(--gt)" }} href={"https://wa.me/?text=" + encodeURIComponent("Guía para saber qué hacer si sospechas maltrato a una persona mayor en Andalucía: https://raqueelfdez.github.io/Orientacion-en-Dependencia/maltrato.html")} target="_blank" rel="noopener noreferrer">💬 Enviar esta guía por WhatsApp</a></p>
               <p className="text-xs text-slate-500 mt-3">Al comunicarlo, la Junta y los Servicios Sociales valoran la situación y, si hay un posible delito, lo trasladan a la Fiscalía. Las medidas de apoyo necesitan el consentimiento de la persona mayor (Decreto 23/2004). No tengo confirmado si el 900 858 381 admite llamadas anónimas: pregunta al llamar. Fuentes: Junta de Andalucía (teléfono de atención a las personas mayores y violencia intrafamiliar).</p>
-            </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold mb-1">💚 Soledad no deseada</h2>
+            </details>
+            <details id="rc-acudir" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold mb-1">📞 Dónde acudir y cómo tramitar</h2></summary>
+              <p className="text-sm text-slate-500 mb-3">Canales oficiales de la Junta de Andalucía. Comprueba siempre los datos en su web.</p>
+              <ul className="space-y-2 text-slate-700">
+                <li><b>Información general sobre dependencia:</b> <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:900166170">900 166 170</a></li>
+                <li><b>Consultas sobre un expediente:</b> <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:012">012</a> o <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:955012012">955 012 012</a>. Para conocer el estado del expediente hay que pedir cita previa.</li>
+                <li><a className="underline font-semibold" style={{ color: "var(--gt)" }} href="https://tuturno.juntadeandalucia.es/micitaprevia/operaciones" target="_blank" rel="noopener noreferrer">Pedir cita previa</a> (elige "Atención a la Dependencia").</li>
+                <li><a className="underline font-semibold" style={{ color: "var(--gt)" }} href="https://www.juntadeandalucia.es/agenciadeserviciossocialesydependencia/ved/login" target="_blank" rel="noopener noreferrer">Ventanilla Electrónica de la Dependencia</a>: presentar la solicitud, pedir la revisión del grado y acceder a las solicitudes presentadas.</li>
+                <li><b>Servicios Sociales Comunitarios:</b> los de tu municipio o mancomunidad atienden de forma presencial. Pregunta en tu ayuntamiento.</li>
+              </ul>
+              <p className="text-sm font-semibold mt-4 mb-2">Delegaciones territoriales de la Consejería, por provincia:</p>
+              <div className="flex flex-wrap gap-2">
+                {PROVINCIAS.map(([n, k]) => (<a key={k} href={DELEG + k + ".html"} target="_blank" rel="noopener noreferrer" className={"px-4 py-2 rounded-full bg-white border border-green-200 hover:bg-green-50 text-sm font-semibold " + focus} style={{ color: "var(--gt)" }}>{n}</a>))}
+              </div>
+            </details>
+            <details id="rc-soledad" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold mb-1">💚 Soledad no deseada</h2></summary>
               <p className="text-sm text-slate-700">Si una persona mayor se siente sola o casi no ve a nadie, hay ayuda. El <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:900100300">900 100 300</a> es un teléfono gratuito de la Junta, de lunes a viernes de 8:00 a 20:00, con atención personalizada y orientación a recursos. Su web, <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="https://juntate.es" target="_blank" rel="noopener noreferrer">juntate.es</a>, reúne recursos para mayores, familias y profesionales.</p>
               <p className="text-xs text-slate-500 mt-2">Fuente: Junta de Andalucía, Atención a personas mayores. Si hay señales de maltrato o abandono, llama al 900 858 381.</p>
-            </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold mb-1">💶 Si se aprovechan de su dinero</h2>
+            </details>
+            <details id="rc-dinero" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold mb-1">💶 Si se aprovechan de su dinero</h2></summary>
               <p className="text-sm text-slate-500 mb-2">Orientación general. No hace falta estar seguro para pedir ayuda.</p>
               <ol className="list-decimal pl-5 space-y-1 text-slate-700 text-sm">
                 <li>Si es una estafa reciente, avisa a su banco para bloquear tarjetas y cuentas, y denuncia ante la Policía Nacional o la Guardia Civil.</li>
@@ -986,9 +1007,9 @@ function App() {
                 <li>Si hay riesgo de que le quiten su patrimonio, la Junta debe darle orientación jurídica en un máximo de 7 días (Decreto 23/2004).</li>
                 <li>Que no firme ni cambie nada deprisa: primero, consultar.</li>
               </ol>
-            </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
-              <h2 className="text-xl font-bold mb-1">📄 Documentos que suelen pedir</h2>
+            </details>
+            <details id="rc-docs" style={{ scrollMarginTop: "70px" }} className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc">
+              <summary><h2 className="text-xl font-bold mb-1">📄 Documentos que suelen pedir</h2></summary>
               <p className="printonly text-sm">Lista orientativa · {new Date().toLocaleDateString("es-ES")}</p>
               <p className="text-sm text-slate-500 mb-3 noprint">Marca lo que ya tienes. Puedes imprimir la lista para llevarla a la cita.</p>
               <ul className="space-y-2">
@@ -997,31 +1018,31 @@ function App() {
               </ul>
               <p className="text-xs text-slate-500 mt-3">Orientativo: los Servicios Sociales pueden pedir otros documentos según tu caso.</p>
               <button onClick={imprimirDocs} className={"noprint mt-4 px-5 py-2 rounded-full text-white font-bold " + focus} style={{ background: G }}>🖨️ Imprimir la lista</button>
-            </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold mb-3">🗓️ Calendario de la Ley 4/2026</h2>
+            </details>
+            <details id="rc-calendario" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold mb-3">🗓️ Calendario de la Ley 4/2026</h2></summary>
               <ol className="space-y-4 border-l-4 pl-4" style={{ borderColor: "#7bc47f" }}>
                 {CALENDARIO.map(([f, t, d]) => (
                   <li key={f}><p className="text-sm font-bold" style={{ color: "var(--gt)" }}>{f}</p><p className="font-semibold">{t}</p><p className="text-slate-700 text-sm">{d}</p></li>))}
               </ol>
               <p className="text-xs text-slate-500 mt-3">Fuente: Ley 4/2026, de 1 de octubre (BOE-A-2026-20528). Plazos orientativos: confirma en el BOE.</p>
-            </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold mb-3">📚 Fuentes y fecha de revisión</h2>
+            </details>
+            <details id="rc-fuentes" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold mb-3">📚 Fuentes y fecha de revisión</h2></summary>
               <ul className="space-y-3 text-sm text-slate-700">
                 {FUENTES.map(([t, u, n]) => (
                   <li key={t}>{u ? <a className="underline font-semibold" style={{ color: "var(--gt)" }} href={u} target="_blank" rel="noopener noreferrer">{t}</a> : <b>{t}</b>}<br /><span className="text-slate-500">{n}</span></li>))}
               </ul>
-            </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold mb-1">💬 ¿Algo falla o falta?</h2>
+            </details>
+            <details id="rc-falla" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold mb-1">💬 ¿Algo falla o falta?</h2></summary>
               <p className="text-sm text-slate-500 mb-3">Es una herramienta en pruebas y tu opinión ayuda a mejorarla. Se abre un mensaje público en GitHub (hace falta una cuenta). No escribas datos personales ni de tu caso.</p>
               <a className={"inline-block px-5 py-2 rounded-full text-white font-bold " + focus} style={{ background: G }} target="_blank" rel="noopener noreferrer"
                 href={"https://github.com/raqueelfdez/Orientacion-en-Dependencia/issues/new?title=" + encodeURIComponent("Comentario sobre Olivia") + "&body=" + encodeURIComponent("**Qué falla o qué falta:**\n\n**Dónde (pestaña):**\n\n_No incluyas datos personales._")}>Enviar comentario</a>
               <p className="text-sm text-slate-500 mt-3">También puedes comentarlo en la publicación de LinkedIn.</p>
-            </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold flex items-center gap-2"><Home size={20} style={{ color: "var(--gt)" }} />Simulador de horas de SAD al mes</h2>
+            </details>
+            <details id="rc-simulador" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold flex items-center gap-2"><Home size={20} style={{ color: "var(--gt)" }} />Simulador de horas de SAD al mes</h2></summary>
               <p className="text-sm text-slate-500 mb-3">Intervalos orientativos, según el Anexo II de la Orden de 27 de julio de 2023 (norma andaluza vigente del SAD, publicada en el BOJA). Confirma que no haya cambios posteriores. La cifra concreta la fija tu PIA. Si el SAD es compatible con centro de día o de noche, su intensidad es de 22 horas al mes, de lunes a viernes (artículo 14 de esa Orden).</p>
               <div className="flex gap-2 mb-4" role="group" aria-label="Grado">
                 {Object.keys(SAD).map((g) => (
@@ -1036,14 +1057,14 @@ function App() {
                 <p className="text-3xl font-bold" style={{ color: "var(--gt)" }}>{horas} h/mes</p>
                 <p className="text-sm text-slate-600">Unas {(horas / 4.345).toFixed(1)} horas por semana</p>
               </div>
-            </div>
-            <div className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6" + (impDocs ? " noprint" : "")}>
-              <h2 className="text-xl font-bold flex items-center gap-2 mb-3"><BookOpen size={20} style={{ color: "var(--gt)" }} />Glosario</h2>
+            </details>
+            <details id="rc-glosario" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold flex items-center gap-2 mb-3"><BookOpen size={20} style={{ color: "var(--gt)" }} />Glosario</h2></summary>
               <dl className="divide-y divide-slate-200">
                 {GLOSARIO.map(([t, d]) => (
                   <div key={t} className="py-2"><dt className="font-semibold" style={{ color: "var(--gt)" }}>{t}</dt><dd className="text-slate-700">{d}</dd></div>))}
               </dl>
-            </div>
+            </details>
           </section>
         )}
       </main>
