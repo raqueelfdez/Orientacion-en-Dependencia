@@ -754,7 +754,7 @@ function App() {
   const imprimirDocs = () => { setImpDocs(true); const fin = () => { setImpDocs(false); window.removeEventListener("afterprint", fin); }; window.addEventListener("afterprint", fin); setTimeout(() => { try { window.print(); } catch (e) { fin(); } }, 150); };
   const imprimir = () => { try { window.print(); } catch (e) { setAviso("No se pudo abrir la impresión. Usa Descargar o Copiar."); } };
 
-  const tabs = [["nov", "Novedades", "📰"], ["asi", "Asistente de situación", "🧭"], ["bot", "Habla con Olivia", "🫒"], ["rec", "Calculadora y glosario", "🧮"]];
+  const tabs = [["nov", "Novedades", "📰"], ["asi", "Asistente de situación", "🧭"], ["bot", "Habla con Olivia", "🫒"], ["rec", "Recursos", "🧮"]];
   const fin = paso >= PASOS.length;
   const res = fin ? generar(resp) : null;
 
