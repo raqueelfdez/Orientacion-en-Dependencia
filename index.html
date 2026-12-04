@@ -21,7 +21,7 @@
 <script>
 if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) { window.addEventListener("load", function () { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }); }
 </script>
-<script>window.addEventListener("beforeprint",function(){document.querySelectorAll("details.rc").forEach(function(d){d.open=true})});</script>
+<script>window.addEventListener("beforeprint",function(){document.querySelectorAll("details.rc,details.rc-in").forEach(function(d){d.open=true})});</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
@@ -89,8 +89,14 @@ details.rc[open]>summary::after{content:"－"}
 details.rc[open]>summary{margin-bottom:12px}
 details.rc>summary h2{margin-bottom:0!important}
 details.rc>summary:focus-visible{outline:4px solid #86efac;outline-offset:4px}
-details.rc-dest{background:#f3faf4!important;border:2px solid #86c897!important}
-html[data-theme=dark] details.rc-dest{background:#12261b!important;border-color:#2f6b45!important}
+.rc-dest{background:#f3faf4;border:2px solid #86c897}
+details.rc-in>summary{cursor:pointer;display:inline-block;list-style:none;font-weight:800;font-size:14px;color:#007A33;border:1px solid #86c897;border-radius:999px;padding:6px 14px;background:#fff}
+details.rc-in>summary::-webkit-details-marker{display:none}
+details.rc-in>summary::before{content:"＋ "}
+details.rc-in[open]>summary::before{content:"－ "}
+details.rc-in>summary:focus-visible{outline:4px solid #86efac;outline-offset:3px}
+html[data-theme=dark] details.rc-in>summary{background:#13221a;color:#6ee7a0;border-color:#2f6b45}
+html[data-theme=dark] .rc-dest{background:#12261b!important;border-color:#2f6b45!important}
 html[data-theme=dark] details.rc>summary::after{color:#6ee7a0}
 html[data-theme=dark] .rc-chip{background:#13221a!important;border-color:#2f6b45!important;color:#6ee7a0!important}
 .nuevo{background:#f6e7b4;color:#5f4410;font-weight:800;font-size:.75rem;border-radius:999px;padding:2px 10px}
@@ -952,9 +958,16 @@ function App() {
                 ))}
               </div>
             </div>
-            <details id="maltrato" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc rc-dest" + (impDocs ? " noprint" : "")} open>
-              <summary><h2 className="text-xl font-bold mb-1">🛡️ Si sospechas maltrato a una persona mayor</h2></summary>
-              <p className="text-sm text-slate-500 mb-3">Orientación general. Si hay peligro ahora mismo, llama al <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="tel:112">112</a>.</p>
+            <div id="maltrato" style={{ scrollMarginTop: "70px" }} className={"rounded-2xl shadow-sm p-5 rc-dest" + (impDocs ? " noprint" : "")}>
+              <h2 className="text-lg font-bold mb-1">🛡️ Si sospechas maltrato a una persona mayor</h2>
+              <p className="text-sm text-slate-700 mb-3">No hace falta estar seguro para pedir ayuda. Si hay peligro ahora, llama al 112. Si no es urgente, al 900 858 381 (Junta de Andalucía, gratuito; indican que atiende las 24 horas).</p>
+              <div className="flex flex-wrap gap-2 mb-3">
+                <a href="tel:112" className="rounded-full px-4 py-2 text-sm font-bold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300" style={{ background: "#1d4ed8" }}>🚨 112</a>
+                <a href="tel:900858381" className="rounded-full px-4 py-2 text-sm font-bold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300" style={{ background: "#007A33" }}>📞 900 858 381</a>
+              </div>
+              <details id="maltrato-mas" className="rc-in">
+                <summary>Ver señales y qué hacer</summary>
+                <div className="mt-3">
               <p className="text-sm font-semibold mb-1">Señales a las que prestar atención</p>
               <ul className="list-disc pl-5 space-y-1 text-slate-700 text-sm">
                 <li>Moratones, heridas o golpes que no se explican bien.</li>
@@ -976,7 +989,9 @@ function App() {
               <p className="text-sm mt-4"><a className="underline font-bold" style={{ color: "var(--gt)" }} href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/maltrato.html" target="_blank" rel="noopener noreferrer">📖 Ver la guía completa, para familias y profesionales</a></p>
               <p className="text-sm mt-2"><a className="underline font-bold" style={{ color: "var(--gt)" }} href={"https://wa.me/?text=" + encodeURIComponent("Guía para saber qué hacer si sospechas maltrato a una persona mayor en Andalucía: https://raqueelfdez.github.io/Orientacion-en-Dependencia/maltrato.html")} target="_blank" rel="noopener noreferrer">💬 Enviar esta guía por WhatsApp</a></p>
               <p className="text-xs text-slate-500 mt-3">Al comunicarlo, la Junta y los Servicios Sociales valoran la situación y, si hay un posible delito, lo trasladan a la Fiscalía. Las medidas de apoyo necesitan el consentimiento de la persona mayor (Decreto 23/2004). No tengo confirmado si el 900 858 381 admite llamadas anónimas: pregunta al llamar. Fuentes: Junta de Andalucía (teléfono de atención a las personas mayores y violencia intrafamiliar).</p>
-            </details>
+                </div>
+              </details>
+            </div>
             <details id="rc-acudir" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
               <summary><h2 className="text-xl font-bold mb-1">📞 Dónde acudir y cómo tramitar</h2></summary>
               <p className="text-sm text-slate-500 mb-3">Canales oficiales de la Junta de Andalucía. Comprueba siempre los datos en su web.</p>
