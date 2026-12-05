@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartel de Olivia (A4, para imprimir)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:#e8efe9;color:#1e293b}
+.hoja{width:210mm;min-height:297mm;margin:0 auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{background:linear-gradient(135deg,#0b3d2e 0%,#007A33 60%,#3a9d54 100%);color:#fff;padding:18mm 16mm 26mm;position:relative}
+.top:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.5px);background-size:22px 22px}
+.top>*{position:relative}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2mm 5mm;font-size:12pt}
+h1{font-family:'Fraunces',Georgia,serif;font-size:40pt;line-height:1.1;margin:6mm 0 3mm;max-width:130mm}
+.top p{font-size:15pt;max-width:125mm;margin:0}
+.mas{position:absolute;right:10mm;bottom:-14mm;width:62mm;height:62mm;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.cuerpo{padding:12mm 16mm 0;flex:1}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:0 0 9mm}
+.it{background:#eaf5ec;border:1px solid #cfe8d5;border-radius:5mm;padding:4mm 5mm;font-size:13pt;font-weight:700}
+.qrbox{display:flex;align-items:center;gap:10mm;border:3px solid #007A33;border-radius:8mm;padding:8mm}
+.qr{width:62mm;height:62mm;flex:none}
+.qrbox h2{font-family:'Fraunces',Georgia,serif;font-size:24pt;margin:0 0 3mm;line-height:1.15}
+.qrbox p{margin:0 0 2mm;font-size:13pt}
+.url{font-weight:800;font-size:12pt;color:#007A33;word-break:break-all}
+.urg{margin:8mm 0 0;background:#e8f1ff;border:2px solid #3b82f6;border-radius:5mm;padding:4mm 6mm;font-size:13pt;text-align:center}
+.pie{padding:6mm 16mm 10mm;font-size:9.5pt;color:#475569}
+.bar{position:fixed;top:0;left:0;right:0;background:#0b3d2e;color:#fff;padding:10px 16px;font:700 15px 'Nunito',sans-serif;text-align:center}
+.bar button{font:inherit;margin-left:10px;border:0;border-radius:999px;padding:6px 16px;background:#fff;color:#0b3d2e;cursor:pointer}
+body{padding-top:48px}
+@media print{body{background:#fff;padding-top:0}.bar{display:none}.hoja{margin:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div class="bar">Cartel A4 para imprimir <button onclick="window.print()">🖨️ Imprimir</button></div>
+<div class="hoja">
+<div class="top"><span class="tag">🫒 Olivia · Orientación en Dependencia</span>
+<h1>¿Cuidas a alguien y no sabes por dónde empezar?</h1>
+<p>Una guía clara y gratuita para familias de Andalucía.</p>
+<svg class="mas" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="mo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bc34a"/><stop offset="1" stop-color="#33691e"/></linearGradient><linearGradient id="ml" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5e1a5"/><stop offset="1" stop-color="#689f38"/></linearGradient></defs>
+      <path d="M62 22 C62 8 74 2 88 4 C89 18 78 27 62 22z" fill="url(#ml)"/>
+      <path d="M60 30 C60 26 61 24 63 22" stroke="#8d6e63" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="58" cy="68" rx="34" ry="42" fill="url(#mo)" transform="rotate(-8 58 68)"/>
+      <ellipse cx="44" cy="50" rx="6" ry="12" fill="#fff" opacity=".4" transform="rotate(10 44 50)"/>
+      <ellipse cx="46" cy="68" rx="4.5" ry="6" fill="#1b3a12"/><ellipse cx="70" cy="66" rx="4.5" ry="6" fill="#1b3a12"/>
+      <circle cx="47.5" cy="65.5" r="1.5" fill="#fff"/><circle cx="71.5" cy="63.5" r="1.5" fill="#fff"/>
+      <path d="M46 82 Q58 94 71 80" stroke="#1b3a12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="36" cy="80" rx="5.5" ry="3.5" fill="#ff8a65" opacity=".45"/><ellipse cx="80" cy="77" rx="5.5" ry="3.5" fill="#ff8a65" opacity=".45"/>
+    </svg></div>
+<div class="cuerpo">
+<div class="lista">
+<div class="it">📝 Cómo pedir la valoración</div><div class="it">🏠 Ayuda a domicilio y teleasistencia</div>
+<div class="it">💶 Qué es el copago</div><div class="it">📄 Documentos que suelen pedir</div>
+<div class="it">🛡️ Qué hacer ante un posible maltrato</div><div class="it">💬 Pregúntale a Olivia</div></div>
+<div class="qrbox"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path class="qrline" stroke="#0b3d2e" d="M2 2.5h7m1 0h1m1 0h1m1 0h2m3 0h4m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m5 0h1m4 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h5m4 0h1m6 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m1 0h1m1 0h1m4 0h2m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m4 0h2m3 0h1m1 0h1m-25 1h1m1 0h2m1 0h3m1 0h1m1 0h4m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m-33 1h2m1 0h1m1 0h1m2 0h1m2 0h2m3 0h1m2 0h3m1 0h1m2 0h2m1 0h2m1 0h1m-31 1h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m2 0h3m1 0h2m-33 1h2m2 0h2m3 0h6m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-25 1h3m3 0h2m4 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-31 1h1m2 0h1m2 0h1m2 0h1m4 0h2m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-31 1h1m1 0h1m2 0h1m4 0h1m2 0h3m1 0h2m4 0h1m1 0h2m1 0h1m-30 1h2m1 0h1m1 0h1m3 0h2m1 0h3m1 0h1m1 0h1m1 0h2m3 0h3m1 0h2m-30 1h2m2 0h2m3 0h4m1 0h1m2 0h1m1 0h7m1 0h3m-31 1h1m4 0h1m2 0h2m1 0h1m2 0h2m1 0h1m4 0h3m1 0h1m1 0h2m1 0h2m-33 1h1m2 0h1m2 0h2m2 0h1m1 0h2m1 0h1m2 0h1m2 0h2m2 0h4m1 0h2m-31 1h1m3 0h1m3 0h1m3 0h1m1 0h6m1 0h2m1 0h1m2 0h1m-29 1h1m1 0h3m1 0h2m1 0h4m2 0h4m2 0h1m7 0h3m-32 1h1m2 0h1m4 0h1m5 0h2m1 0h7m2 0h1m2 0h1m2 0h1m-30 1h2m1 0h1m1 0h1m3 0h1m4 0h1m2 0h5m1 0h2m1 0h4m-32 1h2m2 0h1m2 0h2m2 0h1m3 0h1m3 0h1m1 0h1m1 0h3m1 0h2m-30 1h1m1 0h1m3 0h4m1 0h2m2 0h1m1 0h1m1 0h2m1 0h8m2 0h1m-25 1h4m3 0h1m1 0h3m4 0h1m3 0h2m1 0h1m-32 1h7m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m3 0h2m5 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m5 0h1m7 0h9m1 0h2m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m3 0h3m1 0h1m1 0h2m2 0h1m-31 1h1m5 0h1m5 0h7m4 0h3m1 0h2m3 0h1m-33 1h7m1 0h1m4 0h1m1 0h5m1 0h1m3 0h2m1 0h1m1 0h1"/></svg><div><h2>Escanea con la cámara del móvil</h2><p>Sin registro, sin datos personales.</p><p class="url">https://raqueelfdez.github.io/Orientacion-en-Dependencia/</p></div></div>
+<div class="urg">📞 Si hay peligro ahora mismo, llama al <b>112</b> · Maltrato a personas mayores: <b>900 858 381</b></div>
+</div>
+<div class="pie">Olivia es una guía orientativa, independiente y no oficial: no tiene relación con la Junta de Andalucía ni sustituye a tus Servicios Sociales. © 2026 Raquel Fernández · CC BY-NC-ND 4.0</div>
+</div></body></html>
