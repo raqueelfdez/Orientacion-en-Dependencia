@@ -700,7 +700,7 @@ function Chat({ irAsistente, inicio }) {
           <p className="text-sm text-green-50 mt-1"><span className="inline-block w-2 h-2 rounded-full bg-lime-300 mr-1.5" />Te orienta, no valora tu caso · Andalucía</p>
         </div>
       </div>
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50" aria-live="polite">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50" aria-live="polite" role="log" aria-label="Conversación con Olivia" tabIndex={0}>
         {msgs.map((m, i) => (
           <div key={i} className={"flex items-end gap-2 " + (m.role === "user" ? "justify-end" : "justify-start")}>
             {m.role !== "user" && <div className="w-8 h-8 shrink-0 rounded-full bg-green-100 flex items-center justify-center" aria-hidden="true">🫒</div>}
@@ -710,6 +710,7 @@ function Chat({ irAsistente, inicio }) {
               {m.paso && !m.abierto && <p className="mt-2"><b>Qué hacer ahora:</b> {m.paso}</p>}
               {m.mas && <button onClick={(e) => { const b = e.currentTarget.parentElement, c = b.closest(".overflow-y-auto"); alternar(i); setTimeout(() => { c.scrollTop += b.getBoundingClientRect().top - c.getBoundingClientRect().top - 8; }, 0); }} aria-expanded={!!m.abierto} className="block mt-2 font-bold underline rounded focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300" style={{ color: "var(--gt)" }}>{m.abierto ? "Ver menos" : "Ver más"}</button>}
               {m.enlace && <a href={m.enlace[1]} target="_blank" rel="noopener noreferrer" className="block mt-2 font-bold underline rounded focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300" style={{ color: "var(--gt)" }}>{m.enlace[0]}</a>}
+              {m.nose && <a href="https://github.com/raqueelfdez/Orientacion-en-Dependencia/issues" target="_blank" rel="noopener noreferrer" className="block mt-2 text-sm font-bold underline rounded focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300" style={{ color: "var(--gt)" }}>¿Echas algo en falta? Cuéntalo (sin datos personales)</a>}
               {m.guia && <button onClick={irAsistente} className="block mt-2 font-bold underline rounded text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300" style={{ color: "var(--gt)" }}>Prefiero el Asistente de situación</button>}
               {m.tels && <div className="mt-3 flex flex-wrap gap-2">{m.tels.map((t) => (<a key={t} href={"tel:" + t} className="px-4 py-2 rounded-full text-white font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300" style={{ background: G }}>Llamar al {t.length === 9 ? t.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3") : t}</a>))}</div>}
             </div>
@@ -932,7 +933,7 @@ function App() {
                   <span>Paso {paso + 1} de {PASOS.length}</span>
                   <span>{PASOS[paso].t}</span>
                 </div>
-                <div className="h-2 bg-slate-200 rounded-full mb-5" role="progressbar" aria-valuenow={paso + 1} aria-valuemax={PASOS.length}>
+                <div className="h-2 bg-slate-200 rounded-full mb-5" role="progressbar" aria-label="Progreso del asistente de situación" aria-valuemin={1} aria-valuenow={paso + 1} aria-valuemax={PASOS.length}>
                   <div className="h-2 rounded-full transition-all" style={{ width: `${((paso + 1) / PASOS.length) * 100}%`, background: G }} />
                 </div>
                 <h2 className="text-xl font-bold mb-3">{PASOS[paso].t}</h2>
@@ -1113,7 +1114,7 @@ function App() {
       </main>
       {tab !== "bot" && <button onClick={() => setTab("bot")} className={"fab noprint " + focus}><span aria-hidden="true">🫒</span><span>Pregúntale a Olivia</span></button>}
       <footer className="noprint max-w-4xl mx-auto px-5 pb-28 sm:pb-10 text-xs text-slate-500 text-center">
-        Proyecto personal e independiente, sin vinculación, encargo ni respaldo de la Junta de Andalucía, la ASSDA ni ninguna otra administración. Herramienta informativa y orientativa, en pruebas: no es una fuente legal ni una valoración de tu caso, y no sustituye el asesoramiento de los Servicios Sociales. No se guarda ningún dato personal. Última actualización: 5 de diciembre de 2026. Datos legales (IPREM, Decreto 23/2004, copago de ayuda a domicilio) revisados esa fecha; confirma siempre en el BOE y el BOJA. <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/aviso.html">Aviso legal, privacidad y contacto</a>. © 2026 Raquel Fernández. Obra protegida bajo licencia CC BY-NC-ND 4.0: puedes compartir el enlace citando la autoría, pero no usarla con fines comerciales ni modificarla o presentarla como propia.
+        Proyecto personal e independiente, sin vinculación, encargo ni respaldo de la Junta de Andalucía, la ASSDA ni ninguna otra administración. Herramienta informativa y orientativa, en pruebas: no es una fuente legal ni una valoración de tu caso, y no sustituye el asesoramiento de los Servicios Sociales. No se guarda ningún dato personal. Última actualización: 5 de diciembre de 2026. Datos legales (IPREM, Decreto 23/2004, copago de ayuda a domicilio) revisados esa fecha; confirma siempre en el BOE y el BOJA. <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/aviso.html">Aviso legal, privacidad y contacto</a>. <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/revisiones.html">Registro de revisiones</a>. © 2026 Raquel Fernández. Obra protegida bajo licencia CC BY-NC-ND 4.0: puedes compartir el enlace citando la autoría, pero no usarla con fines comerciales ni modificarla o presentarla como propia.
       </footer>
       <nav className="noprint sm:hidden fixed bottom-0 inset-x-0 z-20 bg-white/90 backdrop-blur border-t border-slate-200 grid grid-cols-4" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }} aria-label="Secciones">
         {tabs.map(([id, n, e]) => (
