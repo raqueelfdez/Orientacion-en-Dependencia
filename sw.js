@@ -2,7 +2,7 @@
 // (red primero); sin internet, se usa la última copia guardada.
 const CACHE = "olivia-v1";
 const PRE = [
-  "./", "./index.html", "./maltrato.html", "./aviso.html", "./revisiones.html", "./manifest.webmanifest", "./icon-192.png",
+  "./", "./index.html", "./maltrato.html", "./aviso.html", "./revisiones.html", "./preguntas.html", "./manifest.webmanifest", "./icon-192.png",
   "https://cdn.tailwindcss.com",
   "https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js",
