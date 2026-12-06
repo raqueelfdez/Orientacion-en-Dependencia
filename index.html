@@ -982,7 +982,7 @@ function App() {
             <div className="noprint">
               <p className="text-sm text-slate-600 mb-2">Ir directo a:</p>
               <div className="flex flex-wrap gap-2">
-                {[["maltrato", "🛡️ Maltrato"], ["rc-acudir", "📞 Teléfonos"], ["rc-soledad", "💚 Soledad"], ["rc-dinero", "💶 Dinero"], ["rc-docs", "📄 Documentos"], ["rc-simulador", "🏠 Simulador SAD"], ["rc-glosario", "📖 Glosario"]].map(([id, t]) => (
+                {[["maltrato", "🛡️ Maltrato"], ["rc-acudir", "📞 Teléfonos"], ["rc-soledad", "💚 Soledad"], ["rc-dinero", "💶 Dinero"], ["rc-docs", "📄 Documentos"], ["rc-sobre", "🫒 Sobre Olivia"], ["rc-simulador", "🏠 Simulador SAD"], ["rc-glosario", "📖 Glosario"]].map(([id, t]) => (
                   <button key={id} onClick={() => irA(id)} className={"rounded-full border border-green-200 bg-white px-3 py-1.5 text-sm font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300 " + "rc-chip"} style={{ color: "var(--gt)" }}>{t}</button>
                 ))}
               </div>
@@ -1108,6 +1108,20 @@ function App() {
                 {GLOSARIO.map(([t, d]) => (
                   <div key={t} className="py-2"><dt className="font-semibold" style={{ color: "var(--gt)" }}>{t}</dt><dd className="text-slate-700">{d}</dd></div>))}
               </dl>
+            </details>
+            <details id="rc-sobre" style={{ scrollMarginTop: "70px" }} className={"bg-white rounded-2xl shadow-sm border border-slate-100 p-6 rc" + (impDocs ? " noprint" : "")}>
+              <summary><h2 className="text-xl font-bold mb-1">🫒 Sobre Olivia</h2></summary>
+              <div className="mt-3 grid gap-4 sm:grid-cols-[220px_1fr] items-start">
+                <img src="https://raqueelfdez.github.io/Orientacion-en-Dependencia/olivia-sobre.jpg" alt="Olivia, la mascota: una aceituna verde sonriente con una hoja. Texto: Tu guía para entender la dependencia en Andalucía." className="w-full max-w-[260px] mx-auto rounded-2xl border border-slate-100" loading="lazy" width="640" height="794" />
+                <div className="space-y-3 text-slate-700">
+                  <p><b>Olivia</b> es una guía <b>gratuita y orientativa</b> para que las familias de Andalucía entiendan el sistema de dependencia y sepan qué pasos dar. También puede servir de apoyo a profesionales y a personas mayores.</p>
+                  <p>La ha creado y la mantiene <b>Raquel Fernández</b>, trabajadora social, como <b>proyecto personal</b>.</p>
+                  <p>El asistente funciona con <b>respuestas escritas de antemano, sin inteligencia artificial externa</b>. Las cifras y normas se contrastan con fuentes oficiales (BOE y BOJA) y, cuando algo no está confirmado, se dice.</p>
+                  <p><b>Olivia no es oficial</b>, no depende de la Junta de Andalucía y no sustituye a los Servicios Sociales. No pide ni recoge datos personales.</p>
+                  <p className="text-sm"><a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/aviso.html">Aviso legal, privacidad y contacto</a> · <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/revisiones.html">Registro de revisiones</a> · <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/preguntas.html">Preguntas frecuentes</a></p>
+                  <p className="text-xs text-slate-500">© Raquel Fernández · Licencia CC BY-NC-ND 4.0. Si ves un error o algo desfasado, avísame desde el aviso legal.</p>
+                </div>
+              </div>
             </details>
           </section>
         )}
