@@ -244,7 +244,8 @@ const PASOS = [
     ["no", "No hay una persona que cuide de forma principal"]] },
   { t: "Preferencia de recurso", k: "recurso", o: [
     ["sad", "Servicio de Ayuda a Domicilio"], ["cd", "Centro de Día / Participación Activa"],
-    ["res", "Atención residencial"], ["pevs", "Prestación Económica Vinculada al Servicio"]] },
+    ["res", "Atención residencial"], ["pevs", "Prestación Económica Vinculada al Servicio"],
+    ["pecef", "Que cuide un familiar con ayuda económica (PECEF)"], ["tele", "Teleasistencia"], ["ns", "No lo sé todavía"]] },
   { t: "Ingresos mensuales de la persona (orientativo)", k: "renta", o: [
     ["b1", "Menos de 600 € al mes"], ["b2", "Entre 600 y 1.200 € al mes"],
     ["b3", "Entre 1.200 y 1.800 € al mes"], ["b4", "Más de 1.800 € al mes"], ["bn", "No lo sé"]] },
@@ -266,11 +267,13 @@ function generar(r) {
     revision: "Hay grado previo. Procede solicitar revisión por empeoramiento con documentación sanitaria actualizada.",
   }[r.estado];
   const recs = [];
-  const nombres = { sad: "Servicio de Ayuda a Domicilio (SAD)", cd: "Centro de Día / Centro de Participación Activa", res: "Atención residencial", pevs: "Prestación Económica Vinculada al Servicio (PEVS)" };
+  const nombres = { sad: "Servicio de Ayuda a Domicilio (SAD)", cd: "Centro de Día / Centro de Participación Activa", res: "Atención residencial", pevs: "Prestación Económica Vinculada al Servicio (PEVS)", pecef: "Prestación económica para cuidados en el entorno familiar (PECEF)", tele: "Teleasistencia", ns: "Aún sin decidir" };
   recs.push(`Recurso preferente: ${nombres[r.recurso]}. Se propone en el PIA, que decide la administración.`);
   if (r.cuidador === "si_ok") recs.push("PECEF: posible con carácter excepcional, al haber cuidador que cumple requisitos. La Ley 4/2026 permite cuidadores del ámbito relacional y elimina el plazo suspensivo de dos años.");
   if (r.cuidador === "si_no") recs.push("PECEF: no recomendable hasta regularizar alta/cotización y formación del cuidador.");
   if (r.cuidador === "no") recs.push("Sin cuidador familiar: priorizar servicio profesional (SAD o centro). Valorar teleasistencia.");
+  if (r.recurso === "pecef" && r.cuidador !== "si_ok") recs.push("PECEF: solo se concede con carácter excepcional y si quien cuida cumple los requisitos (alta en la Seguridad Social y formación). Con tu situación, pregunta en Servicios Sociales qué alternativa encaja.");
+  if (r.recurso === "ns") recs.push("No pasa nada por no saberlo: el recurso se decide en el PIA junto con la trabajadora social. Puedes ir con estas opciones en mente.");
   if (r.recurso === "pevs") recs.push("PEVS: se concede solo cuando no hay plaza o servicio público disponible.");
   recs.push("Teleasistencia: la Ley 4/2026 la reconoce como derecho subjetivo. Pregunte en Servicios Sociales cuándo y cómo se aplica en Andalucía.");
   if (r.recurso === "sad") recs.push("SAD: la Ley 4/2026 lo amplía al entorno próximo y permite organizarlo de forma colectiva. Confirme cuándo lo aplica la Junta.");
