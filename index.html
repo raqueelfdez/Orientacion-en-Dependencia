@@ -276,6 +276,7 @@ function generar(r) {
   if (r.recurso === "ns") recs.push("No pasa nada por no saberlo: el recurso se decide en el PIA junto con la trabajadora social. Puedes ir con estas opciones en mente.");
   if (r.recurso === "pevs") recs.push("PEVS: se concede solo cuando no hay plaza o servicio público disponible.");
   recs.push("Teleasistencia: la Ley 4/2026 la reconoce como derecho subjetivo. Pregunte en Servicios Sociales cuándo y cómo se aplica en Andalucía.");
+  if (r.recurso === "cd") recs.push("Centro de día: es compatible con la teleasistencia, así que puedes pedir las dos cosas. Dilo en la cita del PIA.");
   if (r.recurso === "sad") recs.push("SAD: la Ley 4/2026 lo amplía al entorno próximo y permite organizarlo de forma colectiva. Confirme cuándo lo aplica la Junta.");
   const docs = ["DNI/NIE de la persona y de su representante", "Certificado de empadronamiento", "Informe de Salud (Junta de Andalucía) firmado por su médico", "Datos bancarios", "Declaración de renta o certificado de ingresos y datos patrimoniales", "Acreditación de representación, si procede"];
   if (r.estado === "revision") docs.push("Informes médicos que acrediten el empeoramiento");
