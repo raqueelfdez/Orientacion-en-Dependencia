@@ -238,7 +238,7 @@ const PASOS = [
   { t: "Estado del expediente", k: "estado", o: [
     ["sin", "Sin iniciar"], ["valoracion", "Pendiente de valoración de grado"],
     ["pia", "Grado reconocido, pendiente de PIA"], ["revision", "En revisión por empeoramiento"]] },
-  { t: "Quién cuida", k: "cuidador", o: [
+  { t: "Quién cuida", ayuda: "«Cumple los requisitos» significa que el familiar está dado de alta como cuidador en la Seguridad Social (cotiza) y tiene la formación exigida. Si no lo sabes, marca la segunda opción.", k: "cuidador", o: [
     ["si_ok", "Un familiar cuida y cumple los requisitos (alta en la Seguridad Social y formación)"],
     ["si_no", "Un familiar cuida pero no cumple esos requisitos, o no lo sé"],
     ["no", "No hay una persona que cuide de forma principal"]] },
@@ -246,7 +246,7 @@ const PASOS = [
     ["sad", "Servicio de Ayuda a Domicilio"], ["cd", "Centro de Día / Participación Activa"],
     ["res", "Atención residencial"], ["pevs", "Prestación Económica Vinculada al Servicio"],
     ["pecef", "Que cuide un familiar con ayuda económica (PECEF)"], ["tele", "Teleasistencia"], ["ns", "No lo sé todavía"]] },
-  { t: "Ingresos mensuales de la persona (orientativo)", k: "renta", o: [
+  { t: "Ingresos mensuales de la persona", ayuda: "El copago se calcula con la renta y el patrimonio, comparados con el IPREM (indicador oficial: 600 € al mes en 2026). Esto es solo una aproximación.", k: "renta", o: [
     ["b1", "Menos de 600 € al mes"], ["b2", "Entre 600 y 1.200 € al mes"],
     ["b3", "Entre 1.200 y 1.800 € al mes"], ["b4", "Más de 1.800 € al mes"], ["bn", "No lo sé"]] },
 ];
@@ -872,6 +872,29 @@ function App() {
 
         {tab === "nov" && (
           <section>
+            <div className="mb-8 bg-white border border-green-200 rounded-2xl p-5" id="empieza">
+              <h2 className="font-bold text-2xl mb-1">🫒 Empieza aquí</h2>
+              <p className="text-slate-700 mb-3"><b>La dependencia</b> es necesitar la ayuda de otra persona para las tareas del día a día (asearse, vestirse, comer, moverse…). Si se reconoce, el sistema público ofrece servicios y ayudas. Lo que se valora es <b>cuánta ayuda necesitas</b>, no el nombre de la enfermedad: dos personas con el mismo diagnóstico pueden tener grados distintos.</p>
+              <div className="grid sm:grid-cols-3 gap-3 mb-4">
+                {[["Grado I","Dependencia moderada","Ayuda para varias actividades al menos una vez al día.", SAD.I],
+                  ["Grado II","Dependencia severa","Ayuda dos o tres veces al día, sin apoyo permanente.", SAD.II],
+                  ["Grado III","Gran dependencia","Apoyo indispensable y continuo de otra persona.", SAD.III]].map(([g,n,d,h]) => (
+                  <div key={g} className="bg-green-50 border border-green-200 rounded-xl p-3">
+                    <div className="font-bold" style={{ color: "var(--gt)" }}>{g}</div>
+                    <div className="text-sm font-semibold text-slate-800">{n}</div>
+                    <p className="text-sm text-slate-700 mt-1">{d}</p>
+                    <p className="text-sm text-slate-600 mt-2">Ayuda a domicilio: entre {h.min} y {h.max} horas al mes.</p>
+                  </div>))}
+              </div>
+              <p className="text-sm text-slate-600 mb-3">Las horas son las de la Orden de 27-7-2023 (Andalucía). Según el grado y tu situación, también pueden corresponder teleasistencia, centro de día, ayuda económica para cuidar en casa (PECEF) o residencia. El dinero que recibe cada persona depende de su caso y de su PIA, por eso aquí no pongo una cifra única.</p>
+              <h3 className="font-semibold mb-1">Los tres pasos</h3>
+              <ol className="list-decimal pl-5 text-slate-700 space-y-1 mb-3">
+                <li><b>Pedirla.</b> En los Servicios Sociales de tu zona o por internet (Ventanilla Electrónica de la Dependencia).</li>
+                <li><b>Valoración.</b> Te dicen si tienes derecho y qué grado (I, II o III).</li>
+                <li><b>PIA.</b> El Programa Individual de Atención decide qué servicio o ayuda te toca. Revisa bien lo que propone y ve preparada a esa cita.</li>
+              </ol>
+              <p className="text-sm text-slate-600">Quién puede pedirla, qué documentos llevar y cuánto se paga depende de cada caso. Usa «¿Cuál es tu situación?» aquí abajo o pregunta a Olivia.</p>
+            </div>
             <div className="mb-8">
               <h2 className="font-bold text-2xl mb-1">¿Cuál es tu situación?</h2>
               <p className="text-slate-600 mb-3">Elige la que más se parezca y Olivia te cuenta qué hacer ahora.</p>
@@ -940,7 +963,7 @@ function App() {
                 <div className="h-2 bg-slate-200 rounded-full mb-5" role="progressbar" aria-label="Progreso del asistente de situación" aria-valuemin={1} aria-valuenow={paso + 1} aria-valuemax={PASOS.length}>
                   <div className="h-2 rounded-full transition-all" style={{ width: `${((paso + 1) / PASOS.length) * 100}%`, background: G }} />
                 </div>
-                <h2 className="text-xl font-bold mb-3">{PASOS[paso].t}</h2>
+                <h2 className="text-xl font-bold mb-1">{PASOS[paso].t}</h2>{PASOS[paso].ayuda && <p className="text-sm text-slate-600 mb-3">{PASOS[paso].ayuda}</p>}
                 <div className="grid gap-2" role="radiogroup" aria-label={PASOS[paso].t}>
                   {PASOS[paso].o.map(([v, n]) => {
                     const sel = resp[PASOS[paso].k] === v;
@@ -967,7 +990,7 @@ function App() {
                 <div><h3 className="font-semibold mb-1">Recursos recomendados</h3><Lista items={res.recs} /></div>
                 <div><h3 className="font-semibold mb-1 flex items-center gap-1"><HandCoins size={16} />Copago orientativo</h3><p className="text-slate-700">{res.copago}</p></div>
                 <div><h3 className="font-semibold mb-1">Documentación a presentar</h3><Lista items={res.docs} /></div>
-                <div><h3 className="font-semibold mb-1">Vías de tramitación</h3><Lista items={res.vias} /></div>
+                <div><h3 className="font-semibold mb-1">Vías de tramitación</h3><Lista items={res.vias} /><p className="text-sm mt-2"><a className="underline font-semibold" style={{ color: "var(--gt)" }} href="https://tuturno.juntadeandalucia.es/micitaprevia/operaciones" target="_blank" rel="noopener noreferrer">Pedir cita previa</a> (elige "Atención a la Dependencia"; sirve sobre todo para consultar el estado de un expediente) · <a className="underline font-semibold" style={{ color: "var(--gt)" }} href="https://www.juntadeandalucia.es/agenciadeserviciossocialesydependencia/ved/login" target="_blank" rel="noopener noreferrer">Ventanilla Electrónica</a></p></div>
                 <div className="noprint acciones flex flex-wrap gap-2 pt-2">
                   <button onClick={copiar} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-white ${focus}`} style={{ background: G }}>
                     {copiado ? <Check size={16} /> : <Copy size={16} />}{copiado ? "Resumen copiado" : "Copiar mi resumen"}</button>
