@@ -171,7 +171,7 @@ const NOVEDADES = [
     detalle: "La Ley 4/2026 incorpora esa obligación y, según la prensa, 6.200 millones adicionales para 2026 y 2027. El Real Decreto-ley 17/2026, de 23 de junio (BOE de 24-6-2026, en vigor desde el 25), aumentó la aportación estatal al sistema; el Congreso lo convalidó el 14 de julio y se tramita como proyecto de ley. Esto no cambia por sí solo lo que paga o recibe una persona usuaria. Fuentes: BOE-A-2026-13643 y BOE-A-2026-15455; las cifras de la Ley 4/2026, prensa especializada." },
   { id: 12, tipo: "Normativa estatal", icon: Ico, titulo: "Qué se aplica ya y qué queda pendiente",
     resumen: "Unas medidas valen desde el 23 de octubre y otras dependen de reglamentos, acuerdos del Consejo Territorial o del próximo Gobierno.",
-    detalle: "Desde el 23 de octubre de 2026: plazo máximo de tres meses para resolver el reconocimiento (si pasan seis meses sin resolución expresa, el derecho de acceso a las prestaciones se genera igualmente), teleasistencia como derecho, equivalencia con discapacidad, exención en el IRPF y reactivación de prestaciones suspendidas. Pendientes: nuevo baremo de valoración (12 meses, hasta el 23 de octubre de 2027), criterios de calidad de la asistencia personal y los productos de apoyo, grupo de trabajo sobre financiación y ventanilla única. La prensa señala que algunas medidas tienen plazos hasta 2030 y que dependerán también del Gobierno que salga de las elecciones del 29 de noviembre. Fuente: Ley 4/2026, de 1 de octubre (BOE núm. 246, 3-10-2026, BOE-A-2026-20528). Entra en vigor el 23 de octubre de 2026. Falta su desarrollo y la adaptación de la normativa andaluza." },
+    detalle: "Desde el 23 de octubre de 2026: plazo máximo de tres meses para resolver el reconocimiento (desde el 12 de noviembre de 2026, el RDL 36/2026 fija ese plazo de tres meses desde la solicitud hasta la resolución, y si no hay resolución expresa el derecho de acceso se genera igualmente a los tres meses), teleasistencia como derecho, equivalencia con discapacidad, exención en el IRPF y reactivación de prestaciones suspendidas. Pendientes: nuevo baremo de valoración (12 meses, hasta el 23 de octubre de 2027), criterios de calidad de la asistencia personal y los productos de apoyo, grupo de trabajo sobre financiación y ventanilla única. La prensa señala que algunas medidas tienen plazos hasta 2030 y que dependerán también del Gobierno que salga de las elecciones del 29 de noviembre. Fuente: Ley 4/2026, de 1 de octubre (BOE núm. 246, 3-10-2026, BOE-A-2026-20528). Entra en vigor el 23 de octubre de 2026. Falta su desarrollo y la adaptación de la normativa andaluza." },
   { id: 13, tipo: "Servicios", icon: Ico, titulo: "Andalucía: plazas residenciales y esperas",
     resumen: "776 millones para concertar más de 26.000 plazas residenciales. La Junta cifra la espera media en 496 días a cierre de 2025.",
     detalle: "El Consejo de Gobierno del 24 de junio de 2026 aprobó destinar 776 millones al concierto social de plazas residenciales para personas mayores en dependencia, con inicio previsto el 1 de octubre de 2026. Confirme que ya está operativo en su provincia. La Junta afirma que cerró 2025 con la menor espera de los últimos 15 años; sindicatos como CCOO y partidos de la oposición critican que las listas de espera siguen siendo altas. Fuentes: Junta de Andalucía y prensa." },
@@ -238,19 +238,20 @@ const PASOS = [
   { t: "Estado del expediente", k: "estado", o: [
     ["sin", "Sin iniciar"], ["valoracion", "Pendiente de valoración de grado"],
     ["pia", "Grado reconocido, pendiente de PIA"], ["revision", "En revisión por empeoramiento"]] },
-  { t: "Convivencia y red de apoyo", k: "cuidador", o: [
-    ["si_ok", "Cuidador familiar que cumple requisitos de cotización y formación"],
-    ["si_no", "Cuidador familiar que no cumple los requisitos"],
-    ["no", "Sin cuidador principal"]] },
+  { t: "Quién cuida", k: "cuidador", o: [
+    ["si_ok", "Un familiar cuida y cumple los requisitos (alta en la Seguridad Social y formación)"],
+    ["si_no", "Un familiar cuida pero no cumple esos requisitos, o no lo sé"],
+    ["no", "No hay una persona que cuide de forma principal"]] },
   { t: "Preferencia de recurso", k: "recurso", o: [
     ["sad", "Servicio de Ayuda a Domicilio"], ["cd", "Centro de Día / Participación Activa"],
     ["res", "Atención residencial"], ["pevs", "Prestación Económica Vinculada al Servicio"]] },
-  { t: "Capacidad económica orientativa", k: "renta", o: [
-    ["b1", "Menos de 1 IPREM mensual"], ["b2", "Entre 1 y 2 IPREM"],
-    ["b3", "Entre 2 y 3 IPREM"], ["b4", "Más de 3 IPREM"]] },
+  { t: "Ingresos mensuales de la persona (orientativo)", k: "renta", o: [
+    ["b1", "Menos de 600 € al mes"], ["b2", "Entre 600 y 1.200 € al mes"],
+    ["b3", "Entre 1.200 y 1.800 € al mes"], ["b4", "Más de 1.800 € al mes"], ["bn", "No lo sé"]] },
 ];
 
 const COPAGO = {
+  bn: "Sin datos de ingresos no se puede orientar el copago. Depende de la renta y el patrimonio de la persona, y de cada servicio. En Servicios Sociales te lo calculan al tramitar. Orientativo: confirma con ellos.",
   b1: "Participación nula (0 %) en el servicio de ayuda a domicilio. Orientativo: confirma con Servicios Sociales.",
   b2: "Participación baja (en torno al 5 % del coste del servicio de ayuda a domicilio, según las tablas de referencia). Debe calcularse con la fórmula oficial.",
   b3: "Participación baja o moderada (en torno al 10 % del coste del servicio de ayuda a domicilio, según las tablas de referencia). Conviene simular con renta y patrimonio reales.",
@@ -282,7 +283,7 @@ function generar(r) {
 
 function textoPlan(r, res) {
   const l = (a) => a.map((x) => "- " + x).join("\n");
-  return `PLAN DE INTERVENCIÓN (orientativo)\n\nDIAGNÓSTICO\n${res.diag}\n\nRECURSOS RECOMENDADOS\n${l(res.recs)}\n\nCOPAGO\n${res.copago}\n\nDOCUMENTACIÓN\n${l(res.docs)}\n\nVÍAS DE TRAMITACIÓN\n${l(res.vias)}\n\nAviso: resultado orientativo. Verificar con Servicios Sociales y normativa vigente.`;
+  return `MI RESUMEN (orientativo)\n\nDÓNDE ESTOY AHORA\n${res.diag}\n\nRECURSOS RECOMENDADOS\n${l(res.recs)}\n\nCOPAGO\n${res.copago}\n\nDOCUMENTACIÓN\n${l(res.docs)}\n\nVÍAS DE TRAMITACIÓN\n${l(res.vias)}\n\nAviso: resultado orientativo. Verificar con Servicios Sociales y normativa vigente.`;
 }
 
 
@@ -293,7 +294,7 @@ const FACIL = [
   "La dependencia es necesitar ayuda de otras personas para las tareas del día a día.",
   "Para pedir ayuda, se hace una solicitud en los Servicios Sociales de tu zona o por internet.",
   "La Junta tiene que contestar en 3 meses como máximo.",
-  "Si pasan 6 meses y no te han contestado, el derecho a recibir las ayudas empieza igualmente.",
+  "Si pasan 3 meses y no te han contestado, el derecho a recibir las ayudas empieza igualmente.",
   "Después se hace el PIA. El PIA dice qué ayudas o servicios te tocan.",
   "Quien cuida a un familiar tendrá más derechos, como poder cotizar a la Seguridad Social.",
   "Nadie se queda sin ayuda por no tener dinero.",
@@ -328,7 +329,7 @@ const DOCS = [
   "Certificado digital o Cl@ve, si va a tramitar por la Ventanilla Electrónica",
 ];
 const CALENDARIO = [
-  ["23 oct 2026", "Entra en vigor la Ley 4/2026", "Plazo máximo de 3 meses para resolver el reconocimiento. Si pasan 6 meses sin resolución expresa, el derecho de acceso a las prestaciones se genera igualmente. Las PECEF suspendidas se reactivan."],
+  ["23 oct 2026", "Entra en vigor la Ley 4/2026", "Plazo máximo de 3 meses para resolver el reconocimiento. Desde el 12 de noviembre, el RDL 36/2026 concreta que, si a los 3 meses no hay resolución expresa, el derecho de acceso a las prestaciones se genera igualmente. Las PECEF suspendidas se reactivan."],
   ["23 abr 2027", "Seis meses desde la entrada en vigor", "El Consejo Territorial, o el órgano autonómico, debe acordar criterios comunes de apoyo a las personas cuidadoras no profesionales."],
   ["23 oct 2027", "Un año desde la entrada en vigor", "Plazo para que el Gobierno y las administraciones desarrollen varias medidas previstas (nuevo baremo de valoración, entre otras)."],
 ];
@@ -347,7 +348,7 @@ const RESP = [
   [["sad","ayuda a domicilio","horas","domicilio"], "El SAD se concede por horas mensuales según el grado. Orientativamente, en Andalucía: grado I, de 20 a 37 h; grado II, de 38 a 64 h; grado III, de 65 a 94 h (Anexo II de la Orden de 27-7-2023, que regula hoy el SAD en Andalucía; confirma que no haya cambios posteriores). Si es compatible con centro de día o de noche, son 22 h al mes de lunes a viernes. La cifra concreta la fija el PIA. La Ley 4/2026 amplía el SAD al entorno próximo y permite organizarlo de forma colectiva. Una vez reconocido el derecho, los Servicios Sociales Comunitarios deben dar el alta efectiva en el servicio en el plazo de un mes desde que reciben la comunicación (art. 9.2.a de la Orden de 27-7-2023, tras el Decreto-ley 3/2024). Es un dato orientativo: si pasa ese tiempo, pregunta en tus Servicios Sociales."],
   [["discapacidad","33","65","equipar","equipara"], "La Ley 4/2026 equipara dependencia grado I con un 33 % de discapacidad y los grados II y III con un 65 %, solo en los ámbitos que la ley prevea y sin efecto tributario. Puedes pedir la valoración de tu discapacidad real si te conviene."],
   [["compatible","compatibilidad","incompatible","incompatibilidad","combinar","combinar varios","combinar recursos","combinar servicios","combinar prestaciones","puede combinar","se pueden combinar","juntar"], "La Ley 4/2026 suprime las incompatibilidades estatales entre prestaciones, pero mantiene las de cada comunidad. En Andalucía, hasta que la Junta las cambie, siguen las suyas. Por ejemplo, el SAD suele combinarse con la teleasistencia y con el centro de día (con un máximo de 22 horas de SAD al mes). Otras combinaciones, como SAD con PECEF, podrían no permitirse según las normas andaluzas: confirma con Servicios Sociales si esto cambia. La ley estatal fija que, antes del 1 de enero de 2030, las comunidades adapten sus normas para que las prestaciones en el domicilio sean compatibles. Si quieres combinar o cambiar recursos, pídelo para que se estudie en la revisión del PIA."],
-  [["plazo","valoracion","tarda","tiempo","espera"], "Depende de la fase. 1) Reconocimiento del grado: desde el 23 de octubre de 2026, la Ley 4/2026 fija un máximo de tres meses para resolver. Si pasan seis meses desde la solicitud sin resolución expresa, el derecho de acceso a las prestaciones se genera igualmente. 2) Después se concreta el PIA y empieza el servicio o la prestación: esa espera depende de la disponibilidad de plazas y recursos en tu zona, y en la práctica suele ser más larga. Los tiempos reales varían por provincia. Para saber en qué fase está tu expediente, pregunta en tus Servicios Sociales o pide cita en el 012."],
+  [["plazo","valoracion","tarda","tiempo","espera"], "Depende de la fase. 1) Reconocimiento del grado: desde el 23 de octubre de 2026, la Ley 4/2026 fija un máximo de tres meses para resolver. Desde el 12 de noviembre de 2026, el RDL 36/2026 fija tres meses desde la solicitud hasta la resolución; si pasan tres meses sin resolución expresa, el derecho de acceso a las prestaciones se genera igualmente. 2) Después se concreta el PIA y empieza el servicio o la prestación: esa espera depende de la disponibilidad de plazas y recursos en tu zona, y en la práctica suele ser más larga. Los tiempos reales varían por provincia. Para saber en qué fase está tu expediente, pregunta en tus Servicios Sociales o pide cita en el 012."],
   [["ventanilla","electronica","cita","cl@ve","certificado"], "La Ventanilla Electrónica de Dependencia permite presentar la solicitud, aportar documentos y acceder a las solicitudes presentadas, con certificado digital o Cl@ve. No tengo confirmado que muestre en qué estado está el trámite: para eso, pregunta en tus Servicios Sociales o pide cita en el 012. Si no puedes por vía electrónica, los Servicios Sociales Comunitarios te atienden de forma presencial."],
   [["residencia","centro de dia","centro","residencial"], "Centro de día y residencia son servicios del catálogo. Se proponen en el PIA según tu grado y situación, y suelen llevar copago. La Ley 4/2026 los orienta a un modelo más comunitario y hogareño."],
   [["asistencia personal"], "La Ley 4/2026 incorpora la asistencia personal como servicio del catálogo, orientada a la vida independiente y sin limitarse al ámbito educativo o laboral. Falta su desarrollo en Andalucía."],
@@ -958,15 +959,15 @@ function App() {
               <div className="space-y-5">
                 <h2 className="text-xl font-bold">Resultado de la orientación</h2>
                 <p className="noprint text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3">🧭 Resultado orientativo, no una valoración de tu caso. La administración decide el grado, el PIA y las prestaciones.</p>
-                <p className="printonly text-sm">Plan de intervención ORIENTATIVO, no vinculante ni una valoración del caso · {new Date().toLocaleDateString("es-ES")}</p>
-                <div><h3 className="font-semibold mb-1">Diagnóstico</h3><p className="text-slate-700">{res.diag}</p></div>
+                <p className="printonly text-sm">Resumen ORIENTATIVO, no vinculante ni una valoración del caso · {new Date().toLocaleDateString("es-ES")}</p>
+                <div><h3 className="font-semibold mb-1">Dónde estás ahora</h3><p className="text-slate-700">{res.diag}</p></div>
                 <div><h3 className="font-semibold mb-1">Recursos recomendados</h3><Lista items={res.recs} /></div>
                 <div><h3 className="font-semibold mb-1 flex items-center gap-1"><HandCoins size={16} />Copago orientativo</h3><p className="text-slate-700">{res.copago}</p></div>
                 <div><h3 className="font-semibold mb-1">Documentación a presentar</h3><Lista items={res.docs} /></div>
                 <div><h3 className="font-semibold mb-1">Vías de tramitación</h3><Lista items={res.vias} /></div>
                 <div className="noprint acciones flex flex-wrap gap-2 pt-2">
                   <button onClick={copiar} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-white ${focus}`} style={{ background: G }}>
-                    {copiado ? <Check size={16} /> : <Copy size={16} />}{copiado ? "Plan copiado" : "Copiar plan de intervención"}</button>
+                    {copiado ? <Check size={16} /> : <Copy size={16} />}{copiado ? "Resumen copiado" : "Copiar mi resumen"}</button>
                   <button onClick={() => { setPaso(0); setResp({}); }} className={`flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 ${focus}`}><RotateCcw size={16} />Empezar de nuevo</button>
                   <button onClick={imprimir} className={`flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 ${focus}`}>🖨️ Imprimir</button>
                   <button onClick={descargar} className={`flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 ${focus}`}>⬇️ Descargar .txt</button>
