@@ -194,7 +194,7 @@ const PARA_TI = {
   12: "Mira aquí qué vale ya y qué está pendiente antes de dar nada por hecho.",
   13: "Si esperas plaza en residencia: hay dinero para más plazas concertadas, pero pregunta si ya funciona en tu provincia."
 };
-const TAB_DESC = { nov: "Qué ha cambiado en dependencia y qué significa para ti.", asi: "Cuéntanos tu punto de partida y te mostramos los pasos.", bot: "Pregunta con tus palabras. Olivia te orienta, no valora tu caso.", rec: "Dónde acudir, documentos, calculadora de horas de SAD y glosario." };
+const TAB_DESC = { nov: "Lo básico de la dependencia y por dónde empezar.", ley: "Qué ha cambiado en las leyes y qué significa para ti.", asi: "Cuéntanos tu punto de partida y te mostramos los pasos.", bot: "Pregunta con tus palabras. Olivia te orienta, no valora tu caso.", rec: "Dónde acudir, documentos, calculadora de horas de SAD y glosario." };
 const INICIOS = [["Quiero solicitarla", "Aún no he pedido la dependencia", 0, "📝"], ["Ya tengo el grado, ¿y ahora?", "Tengo el grado y espero el PIA", 2, "📄"], ["Estoy esperando respuesta", "He solicitado y espero el grado", 1, "⏳"], ["Ya recibo un recurso", "Ya recibo un servicio o prestación", 4, "🤝"]];
 function Mascota({ className }) {
   return (
@@ -406,7 +406,7 @@ const RESP = [
   [["en negro", "sin contrato", "sin contratar", "economia sumergida", "sin alta", "sin dar de alta", "sin seguridad social", "contratar a una cuidadora", "contratar una cuidadora", "contratar a alguien", "empleada del hogar", "empleado del hogar", "interna"], "No tengo datos confirmados sobre contratar a una persona cuidadora ni sobre las condiciones de empleo del hogar. Orientación general: tener a alguien sin contrato ni alta en la Seguridad Social deja a las dos partes sin protección (accidente, baja, despido) y puede traer problemas en un trámite posterior. Si quieres hacerlo bien, pregunta en la Seguridad Social o en un servicio de asesoramiento laboral. En dependencia, la PECEF es otra cosa: es una ayuda para que cuide un familiar o una persona cercana, y quien cuida tiene derecho a incorporarse a la Seguridad Social. Si hay una situación de explotación, llama al 112 o consulta a la Inspección de Trabajo."],
   [["muchas gracias", "mil gracias", "gracias", "te lo agradezco", "vale gracias", "genial gracias", "perfecto gracias"], "De nada. Si te queda alguna duda, pregúntame. Y recuerda que lo que te cuento es orientativo: tus Servicios Sociales tienen la última palabra."],
   [["hello",  "help me", "i need help", "my mother", "my father", "my mom", "my dad", "please help", "english", "speak english", "do you speak"], "I can only answer in Spanish, I'm sorry. This site gives general, non-official guidance about long-term care (dependencia) in Andalusia. If someone is in danger right now, call 112 (emergencies). For suspected abuse of an older person, 900 858 381 (Junta de Andalucía, free). For social support, ask at your local Servicios Sociales or call 012."],
-  [["atrasos", "retrasos", "derecho subjetivo", "no resuelven", "no contestan", "lleva meses esperando", "reclamar", "tardan mucho", "tarda mucho", "si tardan", "no me resuelven"], "La dependencia es un derecho subjetivo: la administración tiene la obligación de resolver en plazo. Desde el 12 de noviembre de 2026 el máximo es de 3 meses desde la solicitud, y si pasa sin resolución expresa el derecho de acceso se genera igualmente (Real Decreto-ley 36/2026). Si hay retrasos, guarda los justificantes, pide por escrito que resuelvan o presenta una queja gratuita ante el Defensor del Pueblo Andaluz. Si la persona falleció esperando, pregúntamelo y te cuento lo que sé. Lo tienes explicado en Recursos, «Plazos y derechos»."],
+  [["atrasos", "retrasos", "derecho subjetivo", "no resuelven", "no contestan", "lleva meses esperando", "reclamar", "tardan mucho", "tarda mucho", "si tardan", "no me resuelven"], "La dependencia es un derecho subjetivo: la administración tiene la obligación de resolver en plazo. Desde el 12 de noviembre de 2026 el máximo es de 3 meses desde la solicitud, y si pasa sin resolución expresa el derecho de acceso se genera igualmente (Real Decreto-ley 36/2026). Si hay retrasos, guarda los justificantes, pide por escrito que resuelvan o presenta una queja gratuita ante el Defensor del Pueblo Andaluz. Si la persona falleció esperando, pregúntamelo y te cuento lo que sé. Lo tienes explicado en Recursos, «Es un derecho: plazos y retrasos»."],
 ];
 const TIT = ["Cómo solicitarla","Qué pasa tras el grado","Qué es el PIA","PECEF o PEVS","Cuidar a un familiar (PECEF)","PEVS","Cómo se calcula el copago","Impuestos (IRPF)","Qué cambia con la Ley 4/2026","Teleasistencia","Horas de ayuda a domicilio","Equiparación con discapacidad","Combinar prestaciones","Plazos","Ventanilla Electrónica","Centro de día y residencia","Asistencia personal","Documentos necesarios","Revisar el grado","Recurrir una resolución","Si no hay plaza","Cambio de residencia","Seguridad Social de la cuidadora","Si no puede firmar (representante)","Casos urgentes","","Teléfonos y cita previa","Cambiar de servicio o prestación","Qué recursos existen","Urgencias y malos tratos","","Si la persona fallece","Cómo va mi expediente","Si llevo mucho esperando","Cómo es la valoración","Quién puede tenerla","Trabajar y cuidar","Alta del hospital","Vivienda y copago","Cuánto se cobra","Guíame paso a paso","Aún no he solicitado","Espero el grado","Espero el PIA","Tengo PIA y espero plaza","Ya recibo un recurso","Qué significa cada grado"];
 const SEG = [[26,17,14],[2,20,6],[20,3,19],[4,5,12],[22,7,6],[20,6,15],[15,10,17],[4,8,6],[13,4,9],[10,16,12],[6,12,2],[8,7,0],[27,3,2],[1,20,26],[17,0,13],[6,20,2],[2,12,6],[0,23,14],[17,19,13],[18,13,20],[5,3,19],[0,2,17],[4,7,8],[0,17,2],[0,13,23],[0,1,8],[0,14,17],[2,12,19],[27,3,12],[26,24,0],[26,24,0],[26,19],[33,14,26],[32,13,26],[17,13,35],[0,34,17],[4,22,26],[0,24,26],[6,15,26],[4,6,26],[41,42,43,44,45,19],[0,17,35,40],[34,33,13,40],[2,33,19,40],[20,5,33,40],[18,27,12,21],[34,18,19]];
@@ -461,12 +461,15 @@ const NO_CONFIRMADO = "Esto no lo sé con seguridad y prefiero no darte un dato 
 const PERDIDA = ["ha fallecido","fallecio","ha muerto","murio"];
 const MUERTE = [...PERDIDA,"fallec","muere","muerte","heredero","herencia"];
 const CUANTO = ["cuanto cobr","cuanto me pagan","cuanto pagan","cuanto me dan","cuanto dan","dinero me pagan","dinero me dan"];
-const SIN_DATO = ["atrasos","retroactiv","quitan la pension","quitar la pension"];
+const SIN_DATO = ["quitan la pension","quitar la pension"];
+const ATRASOS = ["atrasos","retroactiv","lo que me deben","lo que le deben","dinero que me deben","dinero que le deben"];
+const ATRASOS_TXT = "Si la administración se retrasa, puedes reclamar: la dependencia es un derecho y tiene que resolverse en plazo. Lo que no tengo confirmado es desde qué fecha se pagan los atrasos tras la reforma de 2026: depende de la prestación y de las fechas de tu expediente, y prefiero no darte un dato que no sea seguro. Lo que sí puedes hacer: guarda el justificante de la solicitud, pide por escrito en tus Servicios Sociales que te digan qué te corresponde y desde cuándo, y si no te responden, presenta una queja gratuita ante el Defensor del Pueblo Andaluz. Si la persona ha fallecido, pregúntamelo: los herederos pueden tener derechos. Lo tienes explicado en Recursos, «Es un derecho: plazos y retrasos».";
 function sinDato(q) {
   const n = limpiar(q);
   if (MUERTE.some((k) => n.includes(k))) { const r = respuestaDe(31); return PERDIDA.some((k) => n.includes(k)) ? { ...r, content: "Siento mucho lo ocurrido. " + r.content } : r; }
   const crudo = abreviar(norm(q)); // sin traducir: "me pagan por cuidar" debe seguir contando como pregunta de cuantía
   if (CUANTO.some((k) => crudo.includes(k))) return respuestaDe(39);
+  if (ATRASOS.some((k) => n.includes(k))) return { content: ATRASOS_TXT, seg: [26] };
   return SIN_DATO.some((k) => n.includes(k)) ? { content: NO_CONFIRMADO, seg: [26], nose: true } : null;
 }
 // Palabras demasiado generales: por sí solas no eligen respuesta, solo proponen estas opciones.
@@ -803,8 +806,7 @@ function App() {
   const [grado, setGrado] = useState("II");
   const [nivel, setNivel] = useState(50);
   const [oscuro, setOscuro] = useState(() => {
-    try { const t = localStorage.getItem("tema"); if (t) return t === "dark"; } catch (e) {}
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    try { return localStorage.getItem("tema") === "dark"; } catch (e) { return false; }
   });
   React.useEffect(() => {
     document.documentElement.dataset.theme = oscuro ? "dark" : "light";
@@ -836,7 +838,7 @@ function App() {
   const imprimir = () => { try { window.print(); } catch (e) { setAviso("No se pudo abrir la impresión. Usa Descargar o Copiar."); } };
 
   const irA = (id) => { const e = document.getElementById(id); if (!e) return; if (e.tagName === "DETAILS") e.open = true; e.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  const tabs = [["nov", "Novedades", "📰"], ["asi", "Asistente de situación", "🧭"], ["bot", "Habla con Olivia", "🫒"], ["rec", "Recursos", "🧮"]];
+  const tabs = [["nov", "Inicio", "🏠"], ["asi", "Asistente de situación", "🧭"], ["bot", "Habla con Olivia", "🫒"], ["rec", "Recursos", "🧮"], ["ley", "Novedades y leyes", "📰"]];
   const fin = paso >= PASOS.length;
   const res = fin ? generar(resp) : null;
 
@@ -911,28 +913,48 @@ function App() {
 
         {tab === "nov" && (
           <section>
-            <div className="mb-8 bg-white border border-green-200 rounded-2xl p-5" id="empieza">
-              <h2 className="font-bold text-2xl mb-1">🫒 Empieza aquí</h2>
-              <p className="text-slate-700 mb-3"><b>La dependencia</b> es necesitar la ayuda de otra persona para las tareas del día a día (asearse, vestirse, comer, moverse…). Si se reconoce, el sistema público ofrece servicios y ayudas. Lo que se valora es <b>cuánta ayuda necesitas</b>, no el nombre de la enfermedad: dos personas con el mismo diagnóstico pueden tener grados distintos.</p>
-              <div className="grid sm:grid-cols-3 gap-3 mb-4">
-                {[["Grado I","Dependencia moderada","Ayuda para varias actividades al menos una vez al día.", SAD.I],
-                  ["Grado II","Dependencia severa","Ayuda dos o tres veces al día, sin apoyo permanente.", SAD.II],
-                  ["Grado III","Gran dependencia","Apoyo indispensable y continuo de otra persona.", SAD.III]].map(([g,n,d,h]) => (
-                  <div key={g} className="bg-green-50 border border-green-200 rounded-xl p-3">
-                    <div className="font-bold" style={{ color: "var(--gt)" }}>{g}</div>
-                    <div className="text-sm font-semibold text-slate-800">{n}</div>
-                    <p className="text-sm text-slate-700 mt-1">{d}</p>
-                    <p className="text-sm text-slate-600 mt-2">Ayuda a domicilio: entre {h.min} y {h.max} horas al mes.</p>
-                  </div>))}
+            {facil ? (
+              <div className="bg-white rounded-2xl shadow-sm border-2 p-5 mb-6" style={{ borderColor: "#7bc47f" }}>
+                <h2 className="text-xl font-bold mb-3">🔤 Lo esencial, en lectura fácil</h2>
+                <ul className="space-y-3 list-disc pl-5 text-slate-700">{FACIL.map((x) => <li key={x}>{x}</li>)}</ul>
+                <p className="text-sm text-slate-500 mt-3">Es un resumen sencillo. Para decidir, consulta con Servicios Sociales.</p>
+                <button onClick={() => setFacil(false)} className={"mt-3 text-sm underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>Volver a la versión normal</button>
               </div>
-              <p className="text-sm text-slate-600 mb-3">Las horas son las de la Orden de 27-7-2023 (Andalucía). Según el grado y tu situación, también pueden corresponder teleasistencia, centro de día, ayuda económica para cuidar en casa (PECEF) o residencia. El dinero que recibe cada persona depende de su caso y de su PIA, por eso aquí no pongo una cifra única.</p>
-              <h3 className="font-semibold mb-1">Los tres pasos</h3>
-              <ol className="list-decimal pl-5 text-slate-700 space-y-1 mb-3">
-                <li><b>Pedirla.</b> En los Servicios Sociales de tu zona o por internet (Ventanilla Electrónica de la Dependencia).</li>
-                <li><b>Valoración.</b> Te dicen si tienes derecho y qué grado (I, II o III).</li>
-                <li><b>PIA.</b> El Programa Individual de Atención decide qué servicio o ayuda te toca. Revisa bien lo que propone y ve preparada a esa cita.</li>
-              </ol>
-              <p className="text-sm text-slate-600">Quién puede pedirla, qué documentos llevar y cuánto se paga depende de cada caso. Usa «¿Cuál es tu situación?» aquí abajo o pregunta a Olivia.</p>
+            ) : (
+              <button onClick={() => setFacil(true)} className={"w-full mb-6 flex items-center gap-3 text-left bg-white border-2 rounded-2xl p-4 " + focus} style={{ borderColor: "#7bc47f" }}>
+                <span className="text-3xl" aria-hidden="true">🔤</span>
+                <span><span className="block font-bold text-lg" style={{ color: "var(--gt)" }}>¿Prefieres que te lo expliquemos más fácil?</span><span className="block text-sm text-slate-600">Pulsa aquí para activar la lectura fácil: frases cortas y lo más importante.</span></span>
+              </button>
+            )}
+            <div className="mb-6 bg-white border border-green-200 rounded-2xl p-5" id="empieza">
+              <h2 className="font-bold text-2xl mb-1">🫒 Empieza aquí</h2>
+              <p className="text-slate-700"><b>La dependencia</b> es necesitar la ayuda de otra persona para las tareas del día a día (asearse, vestirse, comer, moverse…). Si se reconoce, el sistema público ofrece servicios y ayudas. Lo que se valora es <b>cuánta ayuda necesitas</b>, no el nombre de la enfermedad.</p>
+              <div className="mt-3 space-y-2">
+                <details className="rc-in">
+                  <summary>Los tres pasos</summary>
+                  <ol className="list-decimal pl-5 text-slate-700 space-y-1 mt-3">
+                    <li><b>Pedirla.</b> En los Servicios Sociales de tu zona o por internet (Ventanilla Electrónica de la Dependencia).</li>
+                    <li><b>Valoración.</b> Te dicen si tienes derecho y qué grado (I, II o III).</li>
+                    <li><b>PIA.</b> El Programa Individual de Atención decide qué servicio o ayuda te toca. Revisa bien lo que propone y ve preparada a esa cita.</li>
+                  </ol>
+                </details>
+                <details className="rc-in">
+                  <summary>Qué significa cada grado, con ejemplos</summary>
+                  <div className="grid sm:grid-cols-3 gap-3 mt-3">
+                    {[["Grado I","Dependencia moderada","Ayuda para varias actividades al menos una vez al día.","Por ejemplo: una persona que necesita que la ayuden a ducharse y a preparar la comida cada día, pero el resto del tiempo se apaña sola.", SAD.I],
+                      ["Grado II","Dependencia severa","Ayuda dos o tres veces al día, sin apoyo permanente.","Por ejemplo: una persona que necesita ayuda por la mañana para levantarse y asearse, a mediodía para comer y por la noche para acostarse, aunque puede quedarse sola algunos ratos.", SAD.II],
+                      ["Grado III","Gran dependencia","Apoyo indispensable y continuo de otra persona.","Por ejemplo: una persona que no puede hacer casi nada sin ayuda y necesita a alguien pendiente de ella todo el día.", SAD.III]].map(([g,n,d,ej,h]) => (
+                      <div key={g} className="bg-green-50 border border-green-200 rounded-xl p-3">
+                        <div className="font-bold" style={{ color: "var(--gt)" }}>{g}</div>
+                        <div className="text-sm font-semibold text-slate-800">{n}</div>
+                        <p className="text-sm text-slate-700 mt-1">{d}</p>
+                        <p className="text-sm text-slate-600 mt-1 italic">{ej}</p>
+                        <p className="text-sm text-slate-600 mt-2">Ayuda a domicilio: entre {h.min} y {h.max} horas al mes.</p>
+                      </div>))}
+                  </div>
+                  <p className="text-sm text-slate-600 mt-3">Los ejemplos son solo orientativos: el grado lo decide la valoración oficial, y dos personas con el mismo diagnóstico pueden tener grados distintos. Las horas son las de la Orden de 27-7-2023 (Andalucía). Según el grado y tu situación, también pueden corresponder teleasistencia, centro de día, ayuda económica para cuidar en casa (PECEF) o residencia. El dinero que recibe cada persona depende de su caso y de su PIA, por eso aquí no pongo una cifra única.</p>
+                </details>
+              </div>
             </div>
             <div className="mb-8">
               <h2 className="font-bold text-2xl mb-1">¿Cuál es tu situación?</h2>
@@ -947,21 +969,31 @@ function App() {
               <p className="mt-3 text-sm"><button onClick={() => setTab("bot")} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>¿Otra situación? Cuéntaselo a Olivia</button></p>
               <p className="mt-2 text-sm"><button onClick={() => { setTab("rec"); setTimeout(() => irA("maltrato"), 150); }} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>🛡️ ¿Sospechas maltrato a una persona mayor? Qué hacer y a quién llamar</button></p>
             </div>
-            <div className="mb-8 bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
-              <h2 className="font-bold text-xl mb-3">Cómo funciona, en tres pasos</h2>
-              <ol className="grid sm:grid-cols-3 gap-4 text-slate-700">
-                <li className="flex gap-3"><span className="text-2xl" aria-hidden="true">1️⃣</span><span><b>Solicitud.</b> Se pide en la Ventanilla Electrónica o en tus Servicios Sociales.</span></li>
-                <li className="flex gap-3"><span className="text-2xl" aria-hidden="true">2️⃣</span><span><b>Grado.</b> Valoran la situación y reconocen un grado (I, II o III).</span></li>
-                <li className="flex gap-3"><span className="text-2xl" aria-hidden="true">3️⃣</span><span><b>PIA y recurso.</b> Se decide qué ayuda corresponde: servicio, prestación o ambas.</span></li>
-              </ol>
-            </div>
-            <h2 className="font-bold text-2xl mb-3">Novedades</h2>
-            {facil && (
-              <div className="bg-white rounded-2xl shadow-sm border-2 p-6 mb-5" style={{ borderColor: "#7bc47f" }}>
-                <h2 className="text-xl font-bold mb-3">🔤 Lo esencial, en lectura fácil</h2>
-                <ul className="space-y-3 list-disc pl-5 text-slate-700">{FACIL.map((x) => <li key={x}>{x}</li>)}</ul>
-                <p className="text-sm text-slate-500 mt-3">Es un resumen sencillo. Para decidir, consulta con Servicios Sociales.</p>
-              </div>)}
+            <details id="espera" className="mb-6 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 rc">
+              <summary><h2 className="text-xl font-bold">⏳ Mientras esperas</h2></summary>
+              <div className="text-slate-700 space-y-2">
+                <p>Esperar cansa, y más cuando cuidas a alguien cada día. Es normal sentirse agotada, enfadada o perdida: no estás haciendo nada mal.</p>
+                <p><b>Qué puedes hacer mientras tanto:</b></p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Guarda el justificante de la solicitud y apunta las fechas.</li>
+                  <li>Si quieres saber cómo va el expediente, pide cita en tus Servicios Sociales o en el 012.</li>
+                  <li>Si la persona empeora mientras esperas, díselo a Servicios Sociales: puede cambiar lo que necesita.</li>
+                  <li>Si la espera se alarga, tienes derecho a reclamar. Mira <button onClick={() => { setTab("rec"); setTimeout(() => irA("rc-derechos"), 150); }} className={"underline font-bold rounded " + focus} style={{ color: "var(--gt)" }}>Es un derecho: plazos y retrasos</button>.</li>
+                  <li>Cuídate tú también. Pregunta en Servicios Sociales y en asociaciones de familiares por apoyos para quien cuida, y habla con alguien de confianza.</li>
+                </ul>
+                <p>Si en algún momento no puedes más o temes por la seguridad de alguien, llama al 112. Si tienes pensamientos de quitarte la vida, llama al 024: te atienden a cualquier hora.</p>
+              </div>
+            </details>
+            <button onClick={() => setTab("ley")} className={"w-full mb-2 flex items-center justify-between gap-3 text-left bg-white border border-slate-200 rounded-2xl p-4 " + focus}>
+              <span><span className="block font-bold text-lg">📰 Novedades y leyes</span><span className="block text-sm text-slate-600">Qué ha cambiado en 2026 y qué significa para ti.</span></span>
+              <span className="text-2xl" aria-hidden="true" style={{ color: "var(--gt)" }}>›</span>
+            </button>
+          </section>
+        )}
+
+        {tab === "ley" && (
+          <section>
+            <h2 className="font-bold text-2xl mb-3">📰 Novedades y leyes</h2>
             <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filtrar por tipo">
               {FILTROS.map((f) => (
                 <button key={f} onClick={() => { setFiltro(f); setAbierta(null); }} aria-pressed={filtro === f}
@@ -1150,7 +1182,7 @@ function App() {
                 <p><b>La dependencia es un derecho subjetivo.</b> La Ley 39/2006 la configura así: si cumples los requisitos, la administración tiene la obligación de reconocerla y de resolver en un plazo. No es un favor ni depende de que haya presupuesto ese año.</p>
                 <p><b>Plazo máximo:</b> desde el 12 de noviembre de 2026, tres meses desde la solicitud hasta la resolución de reconocimiento de la prestación. Si pasa ese tiempo sin resolución expresa, el derecho de acceso a las prestaciones se genera igualmente (Real Decreto-ley 36/2026, disposición final primera).</p>
                 <p><b>Si hay retrasos:</b> guarda el justificante de la solicitud y las fechas. Puedes pedir por escrito que resuelvan, pedir cita para consultar el expediente y, si no hay respuesta, presentar una queja ante el Defensor del Pueblo Andaluz (es gratuita). Para reclamar formalmente, consulta con Servicios Sociales o con un abogado.</p>
-                <p><b>Si la persona fallece esperando:</b> el Tribunal Supremo ha declarado que ese derecho no se pierde y que los herederos pueden reclamar lo que habría correspondido si la administración hubiera resuelto a tiempo. Cada caso depende de sus fechas y de la prestación, así que conviene consultar con un abogado o con Servicios Sociales cuanto antes.</p>
+                <p><b>Si la persona fallece esperando:</b> el Tribunal Supremo ha reconocido que, si la persona tenía el grado y faltaba aprobar el PIA, los herederos pueden pedir que se termine el expediente y reclamar los gastos que adelantaron para sus cuidados. Cada caso depende de sus fechas y de la prestación, así que conviene consultar con un abogado o con Servicios Sociales cuanto antes.</p>
                 <p className="text-sm text-slate-500">Orientativo. Los efectos económicos (desde qué fecha se cobra) tienen reglas propias según la prestación. Confirma tu caso con los Servicios Sociales.</p>
               </div>
             </details>
@@ -1206,12 +1238,12 @@ function App() {
       <footer className="noprint max-w-4xl mx-auto px-5 pb-28 sm:pb-10 text-xs text-slate-500 text-center">
         Proyecto personal e independiente, sin vinculación, encargo ni respaldo de la Junta de Andalucía, la ASSDA ni ninguna otra administración. Herramienta informativa y orientativa, en pruebas: no es una fuente legal ni una valoración de tu caso, y no sustituye el asesoramiento de los Servicios Sociales. No se guarda ningún dato personal. Última actualización: 10 de diciembre de 2026. Datos legales (IPREM, Decreto 23/2004, copago de ayuda a domicilio) revisados esa fecha; confirma siempre en el BOE y el BOJA. <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/aviso.html">Aviso legal, privacidad y contacto</a>. <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/revisiones.html">Registro de revisiones</a>. <a className="underline font-semibold" href="https://raqueelfdez.github.io/Orientacion-en-Dependencia/preguntas.html">Preguntas frecuentes</a>. © 2026 Raquel Fernández. Obra protegida bajo licencia CC BY-NC-ND 4.0: puedes compartir el enlace citando la autoría, pero no usarla con fines comerciales ni modificarla o presentarla como propia.
       </footer>
-      <nav className="noprint sm:hidden fixed bottom-0 inset-x-0 z-20 bg-white/90 backdrop-blur border-t border-slate-200 grid grid-cols-4" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }} aria-label="Secciones">
+      <nav className="noprint sm:hidden fixed bottom-0 inset-x-0 z-20 bg-white/90 backdrop-blur border-t border-slate-200 grid grid-cols-5" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }} aria-label="Secciones">
         {tabs.map(([id, n, e]) => (
           <button key={id} onClick={() => setTab(id)} aria-current={tab === id}
             className={`flex flex-col items-center gap-0.5 py-2 text-xs font-bold ${focus} ${tab === id ? "" : "text-slate-500"}`}
             style={tab === id ? { color: "var(--gt)", boxShadow: "inset 0 3px 0 " + G } : {}}>
-            <span className="text-xl" aria-hidden="true">{e}</span>{{ nov: "Novedades", asi: "Situación", bot: "Olivia", rec: "Recursos" }[id]}
+            <span className="text-xl" aria-hidden="true">{e}</span>{{ nov: "Inicio", asi: "Situación", bot: "Olivia", rec: "Recursos", ley: "Leyes" }[id]}
           </button>))}
       </nav>
     </div>
