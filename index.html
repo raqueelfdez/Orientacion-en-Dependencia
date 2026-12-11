@@ -383,7 +383,7 @@ const RESP = [
   [["guiame","paso a paso","por donde empiezo","por donde empezar","por donde empiezo","que tengo que hacer","que debo hacer","que hago","estoy perdida","estoy perdido"], "Te guío según el punto en que esté el expediente. Elige una opción. No hace falta que me des ningún dato personal."],
   [["no he solicitado","no hemos solicitado","no he pedido","no hemos pedido"], "Estás al principio. Lo primero es solicitar el reconocimiento de la dependencia. Después se valora cuánta ayuda necesita la persona."],
   [["espero el grado","esperando el grado","esperando la valoracion","ya he solicitado","ya hemos solicitado","ya la he pedido","ya lo he pedido"], "Ahora toca la valoración y la resolución del grado. Desde el 12 de noviembre de 2026, el máximo para resolver es de 3 meses desde la solicitud (Real Decreto-ley 36/2026). No tengo confirmado cómo se aplica a las solicitudes anteriores a esa fecha."],
-  [["espero el pia","esperando el pia","ya tengo el grado","ya tiene el grado","le han dado el grado","me han dado el grado","han reconocido el grado","le han reconocido el grado","me han reconocido el grado","y ahora que hago","ahora que hago"], "Con el grado reconocido, se elabora el PIA, que concreta el servicio o la prestación. Lo decide la administración y los tiempos varían. Si no estás de acuerdo con el grado, los plazos para recurrir son cortos."],
+  [["espero el pia","esperando el pia","grado reconocido pero","grado reconocido y no","grado reconocido sin","tiene grado pero","tiene el grado pero","tengo el grado pero","tengo el grado y no","tiene el grado y no","no recurso asignado","sin recurso asignado","no tiene recurso","no tiene ningun recurso","no le han asignado","no tiene pia","sin pia","pendiente de pia","falta el pia","ya tengo el grado","ya tiene el grado","le han dado el grado","me han dado el grado","han reconocido el grado","le han reconocido el grado","me han reconocido el grado","y ahora que hago","ahora que hago"], "Con el grado reconocido, se elabora el PIA, que concreta el servicio o la prestación. Lo decide la administración y los tiempos varían. Si no estás de acuerdo con el grado, los plazos para recurrir son cortos."],
   [["tengo pia","tengo el pia","ya tiene el pia"], "El recurso ya está decidido, pero falta que empiece. El orden de acceso lo marca el grado y, a igual grado, el tiempo de espera."],
   [["ya recibo","ya recibe","ya cobro","ya cobra","ya tengo el servicio","ya tiene el servicio"], "Mientras la situación no cambie, el recurso sigue igual. Si la persona empeora, si el recurso ya no encaja o si hay una mudanza, se puede estudiar un cambio."],
   [["que significa el grado","que significa cada grado","que es el grado","que es un grado","grados de dependencia","tipos de grado","cada grado","que grados hay"], "Grado I: necesita ayuda para varias actividades de la vida diaria, al menos una vez al día. Grado II: ayuda dos o tres veces al día. Grado III: apoyo indispensable y continuo de otra persona o apoyo generalizado (art. 26 de la Ley 39/2006, BOE). El grado solo lo reconoce la valoración oficial."],
@@ -589,6 +589,7 @@ const TEC = {
   13: "Reconocimiento de la situación: plazo máximo de tres meses desde la solicitud (Real Decreto-ley 36/2026, disp. final primera, en vigor desde el 12-11-2026); transcurrido sin resolución expresa, se genera igualmente el derecho de acceso a las prestaciones. Fase posterior (PIA y efectividad del recurso): condicionada a la disponibilidad de plazas y recursos; tiempos variables por provincia. Estado del expediente: Servicios Sociales Comunitarios o cita en el 012.",
   18: "Revisión del grado y del PIA por empeoramiento (art. 30 de la Ley 39/2006): a instancia de la persona interesada, en Servicios Sociales Comunitarios o por la Ventanilla Electrónica, con Informe de Salud actualizado. La nueva valoración puede mantener, aumentar o reducir el grado: conviene valorarlo antes de solicitarla.",
   19: "Las resoluciones de grado, PIA o denegación son recurribles en vía administrativa (Ley 39/2015, arts. 112 y siguientes). La vía y el plazo concretos constan en el pie de recurso de la propia resolución; el cómputo empieza con la notificación. Plazo exacto en Andalucía: pendiente de confirmar en fuente oficial. Recomendable orientar a la persona a un servicio jurídico sin demora.",
+  43: "Situación: grado reconocido y PIA pendiente. Corresponde elaborar el Programa Individual de Atención (art. 29 de la Ley 39/2006), con participación de la persona y, en su caso, de su familia, para determinar la modalidad de intervención (servicio o prestación económica). La Ley 4/2026 orienta el PIA a la voluntad y preferencias de la persona y a agilizar su resolución. Actuación: recoger preferencias y comunicarlas a los Servicios Sociales Comunitarios; consultar el estado del expediente (Servicios Sociales o cita en el 012). Si el grado no se ajusta a la situación, valorar recurso o revisión. Si ya hay PIA y no hay plaza, el acceso se ordena por grado y antigüedad.",
   20: "Con PIA aprobado y sin plaza o servicio disponible, el acceso se ordena por grado y, a igual grado, por antigüedad. La Ley 4/2026 prevé para los grados II y III una prestación o servicio transitorio acorde a las preferencias de la persona, sin pérdida de su posición, en las condiciones que acuerde el Consejo Territorial (pendientes). Alternativa: PEVS (art. 17 de la Ley 39/2006).",
   46: "Grados (art. 26 de la Ley 39/2006): grado I, dependencia moderada (ayuda para varias actividades básicas de la vida diaria al menos una vez al día o apoyo intermitente o limitado); grado II, dependencia severa (ayuda dos o tres veces al día, sin apoyo permanente); grado III, gran dependencia (apoyo indispensable y continuo o apoyo generalizado). El Real Decreto-ley 36/2026 añade un grado III+ (dependencia extrema). El grado lo determina la aplicación del baremo oficial, no el diagnóstico.",
 };
@@ -653,7 +654,19 @@ function seguimiento(q, ult) {
   if (p && [15,20,26,32,33].includes(ult.tema)) return porProvincia(p);
   return null;
 }
+const PRO_ID = /\b(soy|somos|como) (un |una )?(trabajador(a|es|as)? social(es)?|profesional(es)?|tecnic[oa]s?|psicolog[oa]s?|educador(a|es|as)? social(es)?|enfermer[oa]s?|medic[oa]s?|abogad[oa]s?)\b|\btrabajo en (los )?servicios sociales\b/g;
 function respuestaLocal(q) {
+  const n0 = norm(q);
+  if (!PRO_ID.test(n0)) return respuestaBase(q);
+  PRO_ID.lastIndex = 0;
+  if (crisis(q)) return crisis(q);
+  const resto = n0.replace(PRO_ID, " ").replace(/\s+/g, " ").trim();
+  PRO_ID.lastIndex = 0;
+  const antes = PERFIL;
+  PERFIL = "pro";
+  try { return respuestaBase(resto || q); } finally { PERFIL = antes; }
+}
+function respuestaBase(q) {
   const grave = crisis(q);
   if (grave) return grave;
   if (esSaludo(q)) return respuestaDe(25);
